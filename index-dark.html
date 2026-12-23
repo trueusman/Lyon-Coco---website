@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYON COCO — Not a fragrance. A statement.</title>
+<meta name="description" content="Lyon Coco — premium air fresheners for your car, home and beyond.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--fg:#f1ece3;--muted:#a09b92;--accent:#d8c9a8;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+#heroVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.7;filter:saturate(.9) contrast(1.05)}
+#heroShade{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(11,11,12,.92) 0%,rgba(11,11,12,.6) 45%,rgba(11,11,12,.35) 100%),linear-gradient(180deg,rgba(11,11,12,.55) 0%,transparent 25%,transparent 70%,rgba(11,11,12,1) 100%)}
+#stage{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
+main,header,footer{position:relative;z-index:2}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:26px 5vw;z-index:10}
+.logo{white-space:nowrap;font-family:var(--serif);font-size:22px;letter-spacing:.38em;font-weight:400;color:var(--fg);text-decoration:none;display:flex;align-items:center;gap:14px}
+.logo i{font-style:normal;font-size:30px;letter-spacing:-.12em;border:1px solid rgba(241,236,227,.5);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding-right:3px}
+nav{display:flex;gap:30px}
+nav a{white-space:nowrap;color:var(--fg);text-decoration:none;font-size:12px;letter-spacing:.24em;text-transform:uppercase;opacity:.75;transition:.3s}
+nav a:hover{opacity:1;color:var(--accent)}
+.cart{white-space:nowrap;font-size:11px;letter-spacing:.2em;text-transform:uppercase;border:1px solid rgba(241,236,227,.35);padding:11px 22px;border-radius:40px;color:var(--fg);text-decoration:none;transition:.3s}
+.cart:hover{border-color:var(--accent);color:var(--accent)}
+section{min-height:100vh;display:flex;align-items:center;padding:0 8vw;position:relative}
+.col{max-width:540px}
+.eyebrow{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--accent);margin-bottom:26px;display:flex;align-items:center;gap:16px;transition:color 1s}
+.eyebrow::before{content:"";width:44px;height:1px;background:var(--accent)}
+h1,h2{font-family:var(--serif);font-weight:300;line-height:1.02}
+h1{font-size:clamp(50px,7.2vw,106px)}
+h1 em,h2 em{font-style:italic;color:var(--accent);transition:color 1s}
+h2{font-size:clamp(40px,5vw,70px)}
+p.lead{margin-top:28px;color:var(--muted);line-height:1.85;font-size:16px;max-width:450px}
+.btns{margin-top:44px;display:flex;gap:18px;flex-wrap:wrap}
+.btn{display:inline-block;padding:17px 36px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;border-radius:60px;transition:.35s;cursor:pointer;font-family:var(--sans);border:1px solid var(--accent)}
+.btn.solid{background:var(--accent);color:#0b0b0c;transition:.35s,background 1s,border-color 1s}
+.btn.solid:hover{box-shadow:0 0 40px color-mix(in srgb,var(--accent) 50%,transparent);transform:translateY(-2px)}
+.btn.ghost{color:var(--fg);background:transparent;border-color:rgba(241,236,227,.3)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.scroll{position:absolute;bottom:34px;left:8vw;font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:14px}
+.scroll i{width:1px;height:48px;background:linear-gradient(var(--accent),transparent);animation:drop 2s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.stats{position:absolute;right:8vw;bottom:34px;display:flex;gap:56px}
+.stats div{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.stats b{display:block;font-family:var(--serif);font-weight:300;font-size:32px;color:var(--fg);letter-spacing:.02em;margin-bottom:4px;text-transform:none}
+#collection{justify-content:flex-end}
+.scents{display:flex;gap:14px;margin-top:40px}
+.scent{flex:1;text-align:left;background:rgba(255,255,255,.03);border:1px solid rgba(241,236,227,.14);color:var(--fg);padding:18px 16px;border-radius:14px;cursor:pointer;font-family:var(--sans);font-weight:300;transition:.4s;backdrop-filter:blur(10px)}
+.scent span{display:block;width:18px;height:18px;border-radius:50%;margin-bottom:14px;box-shadow:0 0 18px currentColor}
+.scent strong{display:block;font-family:var(--serif);font-weight:400;font-size:21px}
+.scent small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.scent:hover{border-color:rgba(241,236,227,.4)}
+.scent.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.price{margin-top:34px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;font-family:var(--serif)}
+.price b{font-size:28px;font-weight:300}
+.price small{font-family:var(--sans);font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+#desc{min-height:76px}
+.uses{margin-top:50px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.uses div{border-top:1px solid rgba(241,236,227,.2);padding-top:18px}
+.uses h4{font-family:var(--serif);font-weight:400;font-size:26px;margin-bottom:8px}
+.uses p{font-size:13px;color:var(--muted);line-height:1.7}
+.quote{font-family:var(--serif);font-style:italic;font-size:clamp(30px,3.4vw,48px);line-height:1.25;font-weight:300}
+#notes{justify-content:flex-end}
+.pyramid{margin-top:46px}
+.tier{display:grid;grid-template-columns:90px 1fr;gap:22px;padding:24px 0;border-top:1px solid rgba(241,236,227,.16)}
+.tier:last-child{border-bottom:1px solid rgba(241,236,227,.16)}
+.tier h5{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);padding-top:8px;transition:color 1s}
+.tier p{font-family:var(--serif);font-size:26px;font-weight:300;line-height:1.3}
+#join{justify-content:center;text-align:center;flex-direction:column;background:linear-gradient(transparent,rgba(0,0,0,.75) 30%)}
+#join p.lead{margin:24px auto 0}
+#join .btns{justify-content:center}
+footer{padding:56px 8vw 40px;background:#060607;display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;font-size:12px;color:var(--muted);letter-spacing:.12em;align-items:center}
+footer div{display:flex;gap:28px;flex-wrap:wrap}
+footer a:not(.logo){color:var(--muted);text-decoration:none;text-transform:uppercase;letter-spacing:.2em;font-size:11px}
+footer a:not(.logo):hover{color:var(--accent)}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+#loader{position:fixed;inset:0;background:var(--bg);z-index:100;display:flex;align-items:center;justify-content:center;font-family:var(--serif);letter-spacing:.5em;font-size:22px;transition:opacity 1s .2s,visibility 1s .2s}
+#loader.done{opacity:0;visibility:hidden}
+#film{position:fixed;inset:0;z-index:200;background:rgba(5,5,6,.88);backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center}
+#film[hidden]{display:none}
+.film-box{position:relative;width:min(92vw,400px);height:min(86vh,720px);display:flex;flex-direction:column;gap:12px}
+.film-box iframe{flex:1;width:100%;border:0;border-radius:18px;background:#111}
+#filmClose{position:absolute;top:-6px;right:-46px;background:none;border:1px solid rgba(241,236,227,.4);color:var(--fg);width:36px;height:36px;border-radius:50%;font-size:22px;cursor:pointer}
+#filmClose:hover{border-color:var(--accent);color:var(--accent)}
+.film-link{text-align:center;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.film-link:hover{color:var(--accent)}
+@media(max-width:820px){#filmClose{right:0;top:-46px}}
+@media(max-width:820px){
+  nav,.stats,.scroll{display:none}
+  .logo{font-size:18px}
+  section{padding:0 7vw 12vh;align-items:flex-end}
+  #collection,#notes{justify-content:flex-start}
+  .col{max-width:none}
+  .uses{grid-template-columns:1fr}
+  .scents{flex-direction:column}
+  #join{align-items:center}
+}
+</style>
+</head>
+<body>
+<div id="loader">LYON COCO</div>
+<video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg"><source src="assets/hero.mp4" type="video/mp4"></video>
+<div id="heroShade"></div>
+<canvas id="stage"></canvas>
+
+<header>
+  <a class="logo" href="#top"><i>LC</i>LYON COCO</a>
+  <nav>
+    <a href="#collection">Iconic</a>
+    <a href="#story">Use</a>
+    <a href="#notes">Notes</a>
+    <a href="#join">Order</a>
+  </nav>
+  <a class="cart wa-link" href="#" target="_blank" rel="noopener">Order on WhatsApp</a>
+</header>
+
+<main id="top">
+  <section id="hero">
+    <div class="col">
+      <div class="eyebrow reveal">Pakistan's #1 Air Freshener</div>
+      <h1 class="reveal">Not a<br>fragrance.<br><em>A statement.</em></h1>
+      <p class="lead reveal">Introducing <b style="color:var(--fg);font-weight:400">Iconic</b>, an Oriental Gourmand air freshener for your home and car. Warm, sweet, unforgettable.</p>
+      <div class="btns reveal">
+        <a class="btn solid" href="#collection">Discover Iconic</a>
+        <button class="btn ghost" id="watch" type="button">&#9654;&nbsp; Watch the film</button>
+      </div>
+    </div>
+    <div class="scroll"><i></i>Scroll</div>
+    <div class="stats">
+      <div><b>250ml</b>Trigger spray</div>
+      <div><b>Home</b>&amp; Car</div>
+      <div><b>Oriental</b>Gourmand</div>
+    </div>
+  </section>
+
+  <section id="collection">
+    <div class="col">
+      <div class="eyebrow reveal">The Fragrance</div>
+      <h2 class="reveal" id="sname"></h2>
+      <p class="lead reveal" id="desc"></p>
+      <div class="scents reveal" id="scents"></div>
+      <div class="price reveal"><b id="price"></b><small>250ml · Trigger spray</small></div>
+      <div class="btns reveal"><a class="btn solid wa-link" id="order" href="#" target="_blank" rel="noopener">Order Iconic</a></div>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="col">
+      <div class="eyebrow reveal">Car · Home · Beyond</div>
+      <p class="quote reveal">“Not a fragrance. A statement.”</p>
+      <p class="lead reveal">“Because a space, like a person, should always be unforgettable.” Spray the cabin before the drive, the lounge before guests arrive, the wardrobe, the office.</p>
+      <div class="uses reveal">
+        <div><h4>Car</h4><p>Seats, mats and cabin. Fresh from the first turn of the key.</p></div>
+        <div><h4>Home</h4><p>Lounge, bedroom, curtains and linen. A signature in every room.</p></div>
+        <div><h4>Beyond</h4><p>Office, wardrobe, gym bag. Wherever you want to be remembered.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="notes">
+    <div class="col">
+      <div class="eyebrow reveal">Scent Profile</div>
+      <h2 class="reveal">Bold yet <em>refined.</em></h2>
+      <div class="pyramid reveal">
+        <div class="tier"><h5>Family</h5><p id="n-top"></p></div>
+        <div class="tier"><h5>Mood</h5><p id="n-heart"></p></div>
+        <div class="tier"><h5>Finish</h5><p id="n-base"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="eyebrow reveal" style="justify-content:center">Order</div>
+    <h2 class="reveal">Make the room <em>yours.</em></h2>
+    <p class="lead reveal">Price and orders on WhatsApp or Instagram DM. Message us and we'll take it from there.</p>
+    <div class="btns reveal">
+      <a class="btn solid wa-link" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn ghost" href="https://www.instagram.com/lyoncoco.official/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="logo" href="#top"><i>LC</i>LYON COCO</a>
+  <div><a href="https://www.instagram.com/lyoncoco.official/" target="_blank" rel="noopener">@lyoncoco.official</a><a class="wa-link" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+  <span>© 2026 LYON COCO</span>
+</footer>
+
+<div id="film" role="dialog" aria-modal="true" aria-label="Lyon Coco film" hidden>
+  <div class="film-box">
+    <button id="filmClose" aria-label="Close">&times;</button>
+    <iframe id="filmFrame" title="Lyon Coco on Instagram" allow="autoplay; encrypted-media; fullscreen" allowfullscreen loading="lazy"></iframe>
+    <a class="film-link" href="https://www.instagram.com/lyoncoco.official/reel/DcqmtRfOuNV/" target="_blank" rel="noopener">Open on Instagram</a>
+  </div>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}
+</script>
+<script>
+(function(){const f=document.getElementById('film'),fr=document.getElementById('filmFrame');
+const open=()=>{fr.src='https://www.instagram.com/reel/DcqmtRfOuNV/embed/';f.hidden=false;document.body.style.overflow='hidden'};
+const close=()=>{f.hidden=true;fr.src='about:blank';document.body.style.overflow=''};
+document.getElementById('watch').onclick=open;document.getElementById('filmClose').onclick=close;
+f.addEventListener('click',e=>{if(e.target===f)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!f.hidden)close()});})();
+document.getElementById('heroVideo').addEventListener('error',e=>{e.target.style.display='none'},true);</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+/* ================= EDIT ME ================= */
+const WHATSAPP_NUMBER = ''; // e.g. '923001234567' (country code, no + or spaces). Empty = WhatsApp opens its contact picker.
+const SCENTS = [ // add more products here later; with 2+ the scent picker appears automatically
+  { name:"<em>Iconic</em>", short:"Iconic", tag:"Oriental Gourmand", price:"Price on DM / WhatsApp", accent:'#d4a24a',
+    desc:"An Oriental Gourmand crafted for those who leave a lasting impression. Warm, sweet and effortlessly captivating. Bold yet refined, Iconic doesn't just freshen the air. It defines it.",
+    top:"Oriental Gourmand", heart:"Warm, sweet, effortlessly captivating", base:"Smooth powder, rich ambery warmth" }
+];
+/* =========================================== */
+
+const waURL = (msg) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+function setWA(scent){
+  const msg = scent ? `Hi Lyon Coco, I'd like to order: ${scent}` : `Hi Lyon Coco, I'd like to place an order.`;
+  document.querySelectorAll('.wa-link').forEach(a=>a.href=waURL(msg));
+  document.getElementById('order').href = waURL(msg);
+}
+
+/* ---------- Three setup ---------- */
+const canvas = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envScene = new THREE.Scene();
+envScene.add(new THREE.Mesh(new THREE.BoxGeometry(30,30,30), new THREE.MeshBasicMaterial({color:0x060606, side:THREE.BackSide})));
+function panel(w,h,x,y,z,i,c=0xffffff){ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:THREE.DoubleSide})); m.position.set(x,y,z); m.lookAt(0,0,0); envScene.add(m); }
+panel(1.4,14,-9,0,5,7); panel(1.2,14,9,0,3,4,0xfff0d8); panel(10,1.6,0,10,0,6); panel(6,6,0,-2,-10,1.5,0xffe6b8); panel(8,1,0,-9,6,2);
+scene.environment = pmrem.fromScene(envScene,0.02).texture;
+
+const camera = new THREE.PerspectiveCamera(32,1,0.1,100);
+camera.position.set(0,0.2,13.5);
+const rim = new THREE.PointLight(0xd8c9a8, 40, 20); rim.position.set(4,1,-3); scene.add(rim);
+
+/* ---------- ICONIC trigger-spray bottle (tall, slim, glossy black) ---------- */
+const bottle = new THREE.Group();
+const pivot = new THREE.Group(); pivot.add(bottle); scene.add(pivot);
+
+const blackGloss = new THREE.MeshPhysicalMaterial({ color:0x0c0c0d, roughness:0.16, metalness:0.2, clearcoat:1, clearcoatRoughness:0.05, envMapIntensity:1.7 });
+const blackMatte = new THREE.MeshPhysicalMaterial({ color:0x151516, roughness:0.45, metalness:0.1, clearcoat:0.3, envMapIntensity:1.2 });
+
+const R = 0.56;
+const P = [[0,-1.75]];
+for(let i=0;i<=8;i++){ const a=i/8*Math.PI/2; P.push([R-0.08+Math.sin(a)*0.08, -1.75+0.08-Math.cos(a)*0.08]); }
+P.push([R,0.95]);
+for(let i=1;i<=14;i++){ const t=i/14; P.push([R-(R-0.22)*Math.sin(t*Math.PI/2), 0.95+0.42*(1-Math.cos(t*Math.PI/2))]); }
+P.push([0.22,1.5],[0.22,1.62],[0,1.62]);
+bottle.add(new THREE.Mesh(new THREE.LatheGeometry(P.map(p=>new THREE.Vector2(p[0],p[1])),96), blackGloss));
+
+const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.3,0.4,64), blackMatte); collar.position.y=1.78; bottle.add(collar);
+for(let i=0;i<4;i++){ const r=new THREE.Mesh(new THREE.TorusGeometry(0.305,0.01,10,64), blackGloss); r.rotation.x=Math.PI/2; r.position.y=1.66+i*0.09; bottle.add(r); }
+
+const head = new THREE.Group(); head.position.y=2.12; head.scale.setScalar(0.92); bottle.add(head);
+head.add(new THREE.Mesh(new RoundedBoxGeometry(0.58,0.46,0.4,6,0.16), blackGloss));
+const hTop = new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.21,0.08,40), blackMatte); hTop.position.y=0.26; head.add(hTop);
+const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.095,0.115,0.42,32), blackGloss); nozzle.rotation.x=Math.PI/2; nozzle.position.set(0,0.04,0.4); head.add(nozzle);
+const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,0.02,24), new THREE.MeshStandardMaterial({color:0x000000,roughness:1})); tip.rotation.x=Math.PI/2; tip.position.set(0,0.04,0.61); head.add(tip);
+const tShape = new THREE.Shape(); tShape.moveTo(0,0); tShape.quadraticCurveTo(0.16,-0.12,0.26,-0.62); tShape.lineTo(0.36,-0.6); tShape.quadraticCurveTo(0.28,-0.06,0.12,0.1); tShape.lineTo(0,0.1);
+const tGeo = new THREE.ExtrudeGeometry(tShape,{depth:0.16,bevelEnabled:true,bevelSize:0.028,bevelThickness:0.028,bevelSegments:4,curveSegments:16}); tGeo.translate(0,0,-0.08);
+const trigger = new THREE.Mesh(tGeo, blackGloss); trigger.rotation.y=Math.PI/2; trigger.position.set(0,-0.1,0.16); head.add(trigger);
+const stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.24,0.24,0.2,48), blackMatte); stalk.position.y=-0.3; head.add(stalk);
+
+// full-wrap black & gold label (front content centred on u = 0.5)
+const LW=2048, LH=1115;
+const labelCanvas=document.createElement('canvas'); labelCanvas.width=LW; labelCanvas.height=LH;
+const labelTex=new THREE.CanvasTexture(labelCanvas); labelTex.colorSpace=THREE.SRGBColorSpace; labelTex.anisotropy=8;
+function drawLabel(scent){
+  const x=labelCanvas.getContext('2d'), cx=LW/2, gold='#cfa650';
+  x.fillStyle='#0a0a0a'; x.fillRect(0,0,LW,LH);
+  x.textAlign='center'; x.fillStyle=gold; x.strokeStyle=gold;
+  // monogram in square frame
+  x.lineWidth=3; x.strokeRect(cx-62,70,124,124); x.lineWidth=1; x.strokeRect(cx-54,78,108,108);
+  x.font='400 78px "Cormorant Garamond", Georgia, serif'; x.letterSpacing='-10px'; x.fillText('LC',cx-5,154);
+  x.font='400 24px "Cormorant Garamond", Georgia, serif'; x.letterSpacing='9px'; x.fillText('LYON COCO',cx+4,240);
+  x.fillRect(cx-40,270,80,1.5);
+  // product name
+  x.font='400 92px "Cormorant Garamond", Georgia, serif'; x.letterSpacing='16px';
+  x.fillText(scent.short.toUpperCase(),cx+8,500);
+  x.font='400 24px Jost, sans-serif'; x.letterSpacing='8px'; x.fillText('AIR IN MOTION',cx+4,570);
+  // golden horizon flare
+  const g=x.createRadialGradient(cx,760,0,cx,760,230);
+  g.addColorStop(0,'rgba(255,230,160,1)'); g.addColorStop(.12,'rgba(240,180,70,.85)'); g.addColorStop(.4,'rgba(200,130,30,.3)'); g.addColorStop(1,'rgba(200,130,30,0)');
+  x.save(); x.translate(cx,760); x.scale(1,0.34); x.translate(-cx,-760); x.fillStyle=g; x.fillRect(cx-260,500,520,520); x.restore();
+  x.fillStyle='rgba(255,236,190,.95)'; x.fillRect(cx-150,759,300,2);
+  // footer
+  x.fillStyle=gold; x.font='400 20px Jost, sans-serif'; x.letterSpacing='5px';
+  x.fillText('AIR FRESHENER FOR HOME & CAR',cx+2,930);
+  x.letterSpacing='4px'; x.font='400 18px Jost, sans-serif'; x.fillText('250ML  ·  6.8 FL.OZ',cx+2,985);
+  labelTex.needsUpdate=true;
+}
+const labelMesh=new THREE.Mesh(
+  new THREE.CylinderGeometry(R+0.003,R+0.003,2.05,96,1,true,-Math.PI,Math.PI*2),
+  new THREE.MeshStandardMaterial({ map:labelTex, emissiveMap:labelTex, emissive:0xffffff, emissiveIntensity:0.5, roughness:0.4, metalness:0.2, envMapIntensity:0.8 })
+);
+labelMesh.position.y=-0.62; bottle.add(labelMesh);
+if(document.fonts) document.fonts.ready.then(()=>drawLabel(SCENTS[cur]));
+
+bottle.position.y=-0.55;
+
+// ground shadow
+const sc=document.createElement('canvas'); sc.width=sc.height=256; const sx=sc.getContext('2d'); const sg=sx.createRadialGradient(128,128,0,128,128,128);
+sg.addColorStop(0,'rgba(0,0,0,.7)'); sg.addColorStop(1,'rgba(0,0,0,0)'); sx.fillStyle=sg; sx.fillRect(0,0,256,256);
+const shadow=new THREE.Mesh(new THREE.PlaneGeometry(3.2,3.2), new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));
+shadow.rotation.x=-Math.PI/2; shadow.position.y=-2.3; pivot.add(shadow);
+
+/* ---------- Glow + particles ---------- */
+const gcv=document.createElement('canvas'); gcv.width=gcv.height=256; const gcx=gcv.getContext('2d'); const gg=gcx.createRadialGradient(128,128,0,128,128,128);
+gg.addColorStop(0,'rgba(255,255,255,1)'); gg.addColorStop(.5,'rgba(255,255,255,.25)'); gg.addColorStop(1,'rgba(255,255,255,0)'); gcx.fillStyle=gg; gcx.fillRect(0,0,256,256);
+const glowMat=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(gcv),transparent:true,opacity:0.28,depthWrite:false,blending:THREE.AdditiveBlending,color:SCENTS[0].accent});
+const glow=new THREE.Mesh(new THREE.PlaneGeometry(16,16),glowMat); glow.position.z=-5; /* disabled: the hero video provides the ambience */
+
+const N=240, pos=new Float32Array(N*3), seeds=new Float32Array(N);
+for(let i=0;i<N;i++){ pos[i*3]=(Math.random()-.5)*14; pos[i*3+1]=(Math.random()-.5)*9; pos[i*3+2]=(Math.random()-.5)*8-1; seeds[i]=Math.random()*10; }
+const pg=new THREE.BufferGeometry(); pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const pc=document.createElement('canvas'); pc.width=pc.height=64; const pcx=pc.getContext('2d'); const pgr=pcx.createRadialGradient(32,32,0,32,32,32);
+pgr.addColorStop(0,'rgba(255,255,255,1)'); pgr.addColorStop(1,'rgba(255,255,255,0)'); pcx.fillStyle=pgr; pcx.fillRect(0,0,64,64);
+const pm=new THREE.PointsMaterial({size:0.07,map:new THREE.CanvasTexture(pc),transparent:true,opacity:0.5,depthWrite:false,color:SCENTS[0].accent,blending:THREE.AdditiveBlending});
+const points=new THREE.Points(pg,pm); scene.add(points);
+
+/* ---------- Layout ---------- */
+const isMobile=()=>innerWidth<820;
+function resize(){ renderer.setSize(innerWidth,innerHeight,false); camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); }
+addEventListener('resize',resize); resize();
+const stops=[
+  {id:'hero',x:1.9,ry:0.5,s:1.0,rz:-0.04},
+  {id:'collection',x:-1.9,ry:-0.35,s:1.08,rz:0.04},
+  {id:'story',x:1.9,ry:2.5,s:0.95,rz:-0.08},
+  {id:'notes',x:-1.9,ry:0.4,s:1.05,rz:0.05},
+  {id:'join',x:0,ry:0,s:0.8,rz:0}
+];
+const els=stops.map(s=>document.getElementById(s.id));
+const state={x:1.9,ry:0.5,s:1,rz:0,y:0};
+const mouse={x:0,y:0,tx:0,ty:0};
+addEventListener('pointermove',e=>{mouse.tx=(e.clientX/innerWidth-.5)*2; mouse.ty=(e.clientY/innerHeight-.5)*2;});
+function targets(){
+  const mid=scrollY+innerHeight*0.5; let i=0;
+  for(let k=0;k<els.length;k++) if(els[k].offsetTop<=mid) i=k;
+  const a=stops[i], b=stops[Math.min(i+1,stops.length-1)];
+  let t=Math.min(Math.max((mid-els[i].offsetTop)/els[i].offsetHeight,0),1);
+  t=Math.min(Math.max((t-0.45)/0.55,0),1); t=t*t*(3-2*t); if(a===b) t=0;
+  return {x:a.x+(b.x-a.x)*t, ry:a.ry+(b.ry-a.ry)*t, s:a.s+(b.s-a.s)*t, rz:a.rz+(b.rz-a.rz)*t};
+}
+
+/* ---------- Scents ---------- */
+let cur=0, spin=0;
+const tgtAccent=new THREE.Color(SCENTS[0].accent), curAccent=new THREE.Color(SCENTS[0].accent);
+const root=document.documentElement, scentsEl=document.getElementById('scents');
+if(SCENTS.length<2) scentsEl.style.display='none';
+SCENTS.forEach((s,i)=>{
+  const b=document.createElement('button'); b.className='scent'+(i===0?' on':''); b.setAttribute('aria-label',s.short);
+  b.innerHTML=`<span style="background:${s.accent};color:${s.accent}"></span><strong>${s.short}</strong><small>${s.tag}</small>`;
+  b.onclick=()=>setScent(i); scentsEl.appendChild(b);
+});
+function setScent(i){
+  cur=i; const s=SCENTS[i]; tgtAccent.set(s.accent); root.style.setProperty('--accent',s.accent);
+  document.getElementById('sname').innerHTML=s.name;
+  document.getElementById('desc').textContent=s.desc;
+  document.getElementById('price').textContent=s.price;
+  document.getElementById('n-top').textContent=s.top;
+  document.getElementById('n-heart').textContent=s.heart;
+  document.getElementById('n-base').textContent=s.base;
+  [...scentsEl.children].forEach((c,k)=>c.classList.toggle('on',k===i));
+  drawLabel(s); setWA(s.short); spin+=Math.PI*2;
+}
+setScent(0); spin=0;
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+'ms'; io.observe(el);});
+
+/* ---------- Loop ---------- */
+const clock=new THREE.Clock(); let spinCur=0, last=performance.now();
+function frame(){
+  const t=clock.getElapsedTime(), tg=targets(), mob=isMobile();
+  const now=performance.now(), dt=Math.min((now-last)/1000,0.25); last=now;
+  const k=1-Math.exp(-dt*4.2);
+  const vw=2*Math.tan(THREE.MathUtils.degToRad(16))*camera.position.z*camera.aspect;
+  state.x+=((mob?0:tg.x/1.9*vw*0.25)-state.x)*k;
+  state.ry+=(tg.ry-state.ry)*k;
+  state.s+=(tg.s*(mob?0.75:1.18)-state.s)*k;
+  state.rz+=(tg.rz-state.rz)*k;
+  state.y+=((mob?1.6:0)-state.y)*k;
+  spinCur+=(spin-spinCur)*k;
+  mouse.x+=(mouse.tx-mouse.x)*k; mouse.y+=(mouse.ty-mouse.y)*k;
+  pivot.position.set(state.x,state.y+Math.sin(t*1.1)*0.08,0);
+  pivot.scale.setScalar(state.s);
+  bottle.rotation.y=state.ry+spinCur+mouse.x*0.45+Math.sin(t*0.5)*0.05;
+  bottle.rotation.x=mouse.y*0.1; bottle.rotation.z=state.rz;
+  curAccent.lerp(tgtAccent,k); pm.color.copy(curAccent); glowMat.color.copy(curAccent); rim.color.copy(curAccent); glow.position.x=state.x*0.9;
+  const p=pg.attributes.position;
+  for(let i=0;i<N;i++){ let y=p.getY(i)+0.0025+Math.sin(t+seeds[i])*0.0008; if(y>4.6) y=-4.6; p.setY(i,y); p.setX(i,p.getX(i)+Math.sin(t*0.4+seeds[i])*0.0012); }
+  p.needsUpdate=true; points.rotation.y=t*0.015+mouse.x*0.05;
+  const hv=document.getElementById('heroVideo'); if(hv){ const f=Math.max(0,1-scrollY/(innerHeight*0.85)); hv.style.opacity=f; document.getElementById('heroShade').style.opacity=f; }
+  renderer.render(scene,camera); requestAnimationFrame(frame);
+}
+frame();
+setTimeout(()=>document.getElementById('loader').classList.add('done'),700);
+</script>
+</body>
+</html>

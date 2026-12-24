@@ -365,15 +365,44 @@ p,small,.cp small{font-weight:400}
   .head .abtn:hover::after,.head .abtn:focus-visible::after{opacity:1;visibility:visible;transform:translate(-50%,0)}
   .head .abtn:hover::before,.head .abtn:focus-visible::before{opacity:1;visibility:visible;transform:translate(-50%,0) rotate(45deg)}
 }
+
+/* ---------- smoothness pass ---------- */
+html{scroll-behavior:auto}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* blur-behind is re-computed on every scroll frame: use a solid-ish frosted colour instead */
+.pill{backdrop-filter:none!important;background:rgba(255,255,255,.94)!important}
+nav.stuck{backdrop-filter:none!important;background:rgba(255,255,255,.95)!important}
+.mnav{backdrop-filter:none!important;background:#fff!important}
+.tap{backdrop-filter:none!important;background:rgba(20,12,6,.7)!important}
+/* magnetic button: translate follows the pointer instantly, only visuals ease */
+.abtn{transition:color .6s cubic-bezier(.23,1,.32,1),background .6s cubic-bezier(.23,1,.32,1),box-shadow .6s cubic-bezier(.23,1,.32,1),border-radius .6s cubic-bezier(.23,1,.32,1),scale .4s}
+.head .abtn{transition:color .6s cubic-bezier(.23,1,.32,1),background .6s cubic-bezier(.23,1,.32,1),box-shadow .6s cubic-bezier(.23,1,.32,1),scale .4s}
+/* put moving things on their own GPU layer */
+.hb,.hbimg,.ring,.mq .tr,.mega,.mark .wm,.pc,#prog,nav,.mnav{will-change:transform;backface-visibility:hidden}
+.hbimg{will-change:translate,opacity}
+.pc{will-change:translate}
+#prog{transform-origin:0 50%}
+/* lighter, shorter reveals */
+.reveal{transition:opacity .8s var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.reveal .im,.reveal .ph,.reveal .frame{transition:clip-path 1s cubic-bezier(.7,0,.2,1) calc(var(--d,0s) + .1s)}
+.reveal .im img,.reveal .ph img,.reveal .frame img{transform:scale(1.1);transition:transform 1.2s cubic-bezier(.2,.7,.2,1) calc(var(--d,0s) + .1s)}
+.reveal.in{will-change:auto}
+/* do not animate what nobody can see */
+body.hero-off .ring,body.hero-off .ring::after,body.hero-off .spk,body.hero-off .hbimg{animation-play-state:paused}
+body.mq-off .mq .tr{animation-play-state:paused}
+@media(max-width:860px){
+  .ring{animation:none}
+  .ring::after,.spk{animation-duration:6s}
+}
 </style>
 </head>
 <body>
-<div id="pre"><img class="lc" src="assets/logo.png" alt="Lyon Coco"><small>LYON COCO</small></div>
+<div id="pre"><img decoding="async" class="lc" src="assets/logo.png" alt="Lyon Coco"><small>LYON COCO</small></div>
 <div id="prog"></div>
 
 <header class="hero" id="top">
   <nav><div class="wrap in">
-    <a class="brand" href="#top"><img class="lg" src="assets/logo.png" alt="">Lyon Coco</a>
+    <a class="brand" href="#top"><img decoding="async" class="lg" src="assets/logo.png" alt="">Lyon Coco</a>
     <div class="pill"><a class="on" href="#top">Home</a><a href="#about">About</a><a href="#collection">Uses</a><a href="#product">Products</a><a href="#say">Reviews</a></div>
     <div class="navr"><a class="cart wa" href="#">Order (WhatsApp)</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 32 32"><path class="line line-top-bottom" d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"/><path class="line" d="M7 16 27 16"/></svg></button></div>
   </div>
@@ -386,7 +415,7 @@ p,small,.cp small{font-weight:400}
       <a class="abtn wa" href="#"><svg viewBox="0 0 24 24" class="arr-2" xmlns="http://www.w3.org/2000/svg"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"/></svg><span class="text">Order now</span><span class="circle"></span><svg viewBox="0 0 24 24" class="arr-1" xmlns="http://www.w3.org/2000/svg"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"/></svg></a>
     </div>
     
-    <div class="hstage"><div class="ring"></div><span class="spk" style="left:8%;top:62%;font-size:20px">✦</span><span class="spk" style="right:6%;top:18%;font-size:28px;animation-delay:1.2s">✦</span><canvas id="fx"></canvas><canvas id="mist"></canvas><div class="hb"><img id="hbot" class="hbimg" src="assets/iconic-cut.png" alt="Lyon Coco air freshener"></div></div>
+    <div class="hstage"><div class="ring"></div><span class="spk" style="left:8%;top:62%;font-size:20px">✦</span><span class="spk" style="right:6%;top:18%;font-size:28px;animation-delay:1.2s">✦</span><canvas id="fx"></canvas><canvas id="mist"></canvas><div class="hb"><img decoding="async" id="hbot" class="hbimg" src="assets/iconic-cut.png" alt="Lyon Coco air freshener"></div></div>
     
   </div>
 </header>
@@ -396,10 +425,10 @@ p,small,.cp small{font-weight:400}
 <section class="about" id="about">
   <div class="wrap">
     <div class="tag reveal" style="justify-content:center">About us</div>
-    <p class="big reveal">Lyon Coco is more than an air freshener, <span class="chipimg"><img class="cut" src="assets/iconic-cut.png" alt=""></span> it's a statement. Bold yet refined, Iconic doesn't just freshen the air <span class="chipimg"><img class="cut" src="assets/iconic-cut.png" alt=""></span> it defines it.</p>
+    <p class="big reveal">Lyon Coco is more than an air freshener, <span class="chipimg"><img loading="lazy" decoding="async" class="cut" src="assets/iconic-cut.png" alt=""></span> it's a statement. Bold yet refined, Iconic doesn't just freshen the air <span class="chipimg"><img loading="lazy" decoding="async" class="cut" src="assets/iconic-cut.png" alt=""></span> it defines it.</p>
     <div class="mark reveal">
       <div class="wm">LYON COCO</div>
-      <div class="frame"><img class="real" src="assets/iconic.jpg" alt="Iconic air freshener"></div>
+      <div class="frame"><img loading="lazy" decoding="async" class="real" src="assets/iconic.jpg" alt="Iconic air freshener"></div>
       <span class="cap l">AIR IN MOTION</span><span class="cap r">LYON COCO</span>
     </div>
   </div>
@@ -412,9 +441,9 @@ p,small,.cp small{font-weight:400}
       <a class="abtn wa" href="#" data-tip="Order now" aria-label="Order now"><svg viewBox="0 0 24 24" class="arr-2" xmlns="http://www.w3.org/2000/svg"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"/></svg><span class="text">Order now</span><span class="circle"></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7V6a6 6 0 0 1 12 0v1h2.2l.8 14H3l.8-14H6Zm2 0h8V6a4 4 0 0 0-8 0v1Zm-2.1 2-.6 10h13.4l-.6-10H6Zm3.1 3v1a3 3 0 0 0 6 0v-1h-2v1a1 1 0 0 1-2 0v-1H9Z"/></svg><svg viewBox="0 0 24 24" class="arr-1" xmlns="http://www.w3.org/2000/svg"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"/></svg></a>
     </div>
     <div class="row3">
-      <div class="t t1 reveal"><div class="im"><img class="cut" src="assets/vento-cut.png" alt="Vento"></div><div class="cp"><div><b>For your Car</b><small>Seats, mats and cabin.<br>Fresh from the first drive.</small></div><span class="up">↗</span></div></div>
-      <div class="t t2 reveal"><div class="im"><img class="real" src="assets/model.jpg" alt="Lyon Coco"></div><div class="cp"><div><b>Beyond</b><small>Carry it with you. Gifts, the office, the<br>gym bag, a signature wherever you go.</small></div><span class="up">↗</span></div></div>
-      <div class="t t3 reveal"><div class="lab"><span>For your Home</span><span>↗</span></div><div class="im"><img class="real" src="assets/iconic.jpg" alt="Iconic"></div></div>
+      <div class="t t1 reveal"><div class="im"><img loading="lazy" decoding="async" class="cut" src="assets/vento-cut.png" alt="Vento"></div><div class="cp"><div><b>For your Car</b><small>Seats, mats and cabin.<br>Fresh from the first drive.</small></div><span class="up">↗</span></div></div>
+      <div class="t t2 reveal"><div class="im"><img loading="lazy" decoding="async" class="real" src="assets/model.jpg" alt="Lyon Coco"></div><div class="cp"><div><b>Beyond</b><small>Carry it with you. Gifts, the office, the<br>gym bag, a signature wherever you go.</small></div><span class="up">↗</span></div></div>
+      <div class="t t3 reveal"><div class="lab"><span>For your Home</span><span>↗</span></div><div class="im"><img loading="lazy" decoding="async" class="real" src="assets/iconic.jpg" alt="Iconic"></div></div>
     </div>
     <div class="collfoot"><p>Spray the cabin before the drive, the lounge before guests arrive, the wardrobe, the office.</p><div style="display:flex;gap:10px"><button class="circ o">←</button><button class="circ">→</button></div></div>
   </div>
@@ -424,9 +453,9 @@ p,small,.cp small{font-weight:400}
   <div class="wrap">
     <div class="head reveal"><div><div class="tag">Our product</div><h2>Elegant fragrance<br>timeless essence</h2></div><a class="abtn wa" href="#" data-tip="Order now" aria-label="Order now"><svg viewBox="0 0 24 24" class="arr-2" xmlns="http://www.w3.org/2000/svg"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"/></svg><span class="text">Order now</span><span class="circle"></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7V6a6 6 0 0 1 12 0v1h2.2l.8 14H3l.8-14H6Zm2 0h8V6a4 4 0 0 0-8 0v1Zm-2.1 2-.6 10h13.4l-.6-10H6Zm3.1 3v1a3 3 0 0 0 6 0v-1h-2v1a1 1 0 0 1-2 0v-1H9Z"/></svg><svg viewBox="0 0 24 24" class="arr-1" xmlns="http://www.w3.org/2000/svg"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"/></svg></a></div>
     <div class="stag">
-      <div class="pc reveal"><span class="no">01</span><div class="card"><div class="ph"><img class="cut" src="assets/iconic-cut.png" alt="Iconic"></div><div class="bar"><div><b>Iconic</b><small>Price on DM / WhatsApp</small></div><a class="bag wa" href="#">✉</a></div></div></div>
-      <div class="pc reveal"><span class="no">02</span><div class="card"><div class="ph"><img class="cut" src="assets/vento-cut.png" alt="Vento"></div><div class="bar"><div><b>Vento</b><small>Price on DM / WhatsApp</small></div><a class="bag wa" data-msg="Hi Lyon Coco, I'd like to order Vento." href="#">✉</a></div></div></div>
-      <div class="pc reveal"><span class="no">03</span><div class="card"><div class="ph"><img class="cut" src="assets/iconic-cut.png" alt="Iconic"><img class="cut" src="assets/vento-cut.png" alt="Vento"></div><div class="bar"><div><b>Duo · Iconic + Vento</b><small>Price on DM / WhatsApp</small></div><a class="bag wa" data-msg="Hi Lyon Coco, I'd like to order Vento." href="#">✉</a></div></div></div>
+      <div class="pc reveal"><span class="no">01</span><div class="card"><div class="ph"><img loading="lazy" decoding="async" class="cut" src="assets/iconic-cut.png" alt="Iconic"></div><div class="bar"><div><b>Iconic</b><small>Price on DM / WhatsApp</small></div><a class="bag wa" href="#">✉</a></div></div></div>
+      <div class="pc reveal"><span class="no">02</span><div class="card"><div class="ph"><img loading="lazy" decoding="async" class="cut" src="assets/vento-cut.png" alt="Vento"></div><div class="bar"><div><b>Vento</b><small>Price on DM / WhatsApp</small></div><a class="bag wa" data-msg="Hi Lyon Coco, I'd like to order Vento." href="#">✉</a></div></div></div>
+      <div class="pc reveal"><span class="no">03</span><div class="card"><div class="ph"><img loading="lazy" decoding="async" class="cut" src="assets/iconic-cut.png" alt="Iconic"><img loading="lazy" decoding="async" class="cut" src="assets/vento-cut.png" alt="Vento"></div><div class="bar"><div><b>Duo · Iconic + Vento</b><small>Price on DM / WhatsApp</small></div><a class="bag wa" data-msg="Hi Lyon Coco, I'd like to order Vento." href="#">✉</a></div></div></div>
     </div>
   </div>
 </section>
@@ -438,8 +467,8 @@ p,small,.cp small{font-weight:400}
     <div class="tag">Fragrance notes</div>
     <h2 class="reveal">Two scents<br>one signature</h2>
     <div class="ngrid">
-      <div class="nc reveal"><div class="nim" data-scent="iconic"><img class="real" src="assets/iconic-notes.jpg" alt="Iconic notes"><span class="tap">Tap to spray</span></div><b>Iconic</b><i>Oriental Gourmand</i><p>Warm amber, cardamom, vanilla and spice over a bright citrus opening.</p></div>
-      <div class="nc reveal"><div class="nim" data-scent="vento"><img class="real" src="assets/vento-notes.jpg" alt="Vento notes"><span class="tap">Tap to spray</span></div><b>Vento</b><i>Fresh Floral Woody Musk</i><p>Crisp citrus, a soft rose heart, powdery musk, woods and a touch of vanilla.</p></div>
+      <div class="nc reveal"><div class="nim" data-scent="iconic"><img loading="lazy" decoding="async" class="real" src="assets/iconic-notes.jpg" alt="Iconic notes"><span class="tap">Tap to spray</span></div><b>Iconic</b><i>Oriental Gourmand</i><p>Warm amber, cardamom, vanilla and spice over a bright citrus opening.</p></div>
+      <div class="nc reveal"><div class="nim" data-scent="vento"><img loading="lazy" decoding="async" class="real" src="assets/vento-notes.jpg" alt="Vento notes"><span class="tap">Tap to spray</span></div><b>Vento</b><i>Fresh Floral Woody Musk</i><p>Crisp citrus, a soft rose heart, powdery musk, woods and a touch of vanilla.</p></div>
     </div>
   </div>
 </section>
@@ -450,7 +479,7 @@ p,small,.cp small{font-weight:400}
     <h2 class="reveal">Honest words meaningful<br>timeless impressions</h2>
     <div class="sgrid reveal">
       <div class="scard"><div class="u"><div class="av">IG</div><div>Instagram customer<small>Verified comment</small></div></div><div class="rt">Rating<b>★★★★★</b></div></div>
-      <div class="svis"><img class="cut" src="assets/iconic-cut.png" alt=""><img class="cut" src="assets/vento-cut.png" alt=""></div>
+      <div class="svis"><img loading="lazy" decoding="async" class="cut" src="assets/iconic-cut.png" alt=""><img loading="lazy" decoding="async" class="cut" src="assets/vento-cut.png" alt=""></div>
       <div class="sq"><div class="rt"><span>Instagram customer</span><span>Rating <b>★★★★★</b></span></div><p>Best smell, highly recommended.</p><div class="sarrows"><button class="circ o">←</button><button class="circ">→</button></div></div>
     </div>
     <p style="text-align:center;margin-top:26px;font-size:11px;color:var(--muted)">Public Instagram comment. Replace with your own customer reviews.</p>
@@ -464,7 +493,7 @@ p,small,.cp small{font-weight:400}
       <form class="nl" id="nl"><input id="msg" placeholder="Write your order message" aria-label="Message"><button class="abtn" type="submit"><svg viewBox="0 0 24 24" class="arr-2" xmlns="http://www.w3.org/2000/svg"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"/></svg><span class="text">Order now</span><span class="circle"></span><svg viewBox="0 0 24 24" class="arr-1" xmlns="http://www.w3.org/2000/svg"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"/></svg></button></form>
     </div>
     <div class="cols">
-      <div><a class="brand" href="#top"><img class="lg" src="assets/logo.png" alt="">Lyon Coco</a>Not a fragrance. A statement.<br>Pakistan's #1 air freshener for Car, Home and Beyond.</div>
+      <div><a class="brand" href="#top"><img decoding="async" class="lg" src="assets/logo.png" alt="">Lyon Coco</a>Not a fragrance. A statement.<br>Pakistan's #1 air freshener for Car, Home and Beyond.</div>
       <div><h4>Quick links</h4><a href="#top">Home</a><a href="#about">About us</a><a href="#collection">Uses</a><a href="#product">Iconic</a></div>
       <div><h4>Order</h4><a class="wa" href="#">WhatsApp</a><a href="https://www.instagram.com/lyoncoco.official/" target="_blank" rel="noopener">Instagram DM</a><a href="https://www.facebook.com/people/Lyon-Coco/61591883206422/?ref=PROFILE_EDIT_xav_ig_profile_page_web" target="_blank" rel="noopener">Facebook</a></div>
       <div><h4>Location</h4>Karachi, Pakistan</div>
@@ -507,36 +536,53 @@ setTimeout(go, 2200);
 const nav = $('nav'), prog = $('#prog'), wm = $('.mark .wm'), mega = $('.mega'), big = $('.about .big');
 const stags = $$('.pc'), speeds = [0.05, -0.04, 0.07];
 let lastY = 0, ticking = false;
+const hbotEl = document.getElementById('hbot'), hbWrap = hbotEl && hbotEl.parentElement;
 function onScroll() {
-  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  const y = scrollY, vh = innerHeight, h = document.documentElement.scrollHeight - vh;
+  // ---- reads (one layout pass) ----
+  const rWm = wm ? wm.parentElement.getBoundingClientRect() : null;
+  const rMega = mega ? mega.getBoundingClientRect() : null;
+  const rBig = big ? big.getBoundingClientRect() : null;
+  const rPc = stags.map(el => el.parentElement.getBoundingClientRect());
+  // ---- writes ----
   prog.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
-  nav.classList.toggle('stuck', y > 60);
-  nav.classList.toggle('hide', y > lastY && y > 400);
+  const stuck = y > 60, hide = y > lastY && y > 400;
+  if (stuck !== nav._s) { nav._s = stuck; nav.classList.toggle('stuck', stuck); }
+  if (hide !== nav._h) { nav._h = hide; nav.classList.toggle('hide', hide); }
   lastY = y;
-  const hbi = document.getElementById('hbot'); if (hbi) hbi.parentElement.style.transform = `translateY(${Math.min(y, 900) * 0.12}px) rotate(${Math.min(y, 900) * 0.004}deg)`;
-  if (wm) { const r = wm.parentElement.getBoundingClientRect(); const p = (innerHeight - r.top) / (innerHeight + r.height); wm.style.transform = `translate(calc(-50% + ${(p - 0.5) * 260}px),-50%)`; }
-  if (mega) { const r = mega.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (innerHeight - r.top) / innerHeight)); mega.style.transform = `translateY(${14 - p * 14}%) scale(${0.94 + p * 0.06})`; }
-  stags.forEach((el, i) => { const r = el.getBoundingClientRect(); el.style.translate = `0 ${(r.top - innerHeight / 2) * speeds[i]}px`; });
-  if (big) { const r = big.getBoundingClientRect(); const p = (innerHeight * 0.85 - r.top) / (innerHeight * 0.55); big.style.setProperty('--w', Math.min(100, Math.max(0, p * 100)) + '%'); }
+  if (hbWrap && y < 1000) hbWrap.style.transform = `translate3d(0,${(Math.min(y, 900) * 0.12).toFixed(1)}px,0) rotate(${(Math.min(y, 900) * 0.004).toFixed(3)}deg)`;
+  if (rWm && rWm.bottom > -200 && rWm.top < vh + 200) { const p = (vh - rWm.top) / (vh + rWm.height); wm.style.transform = `translate3d(calc(-50% + ${((p - 0.5) * 260).toFixed(1)}px),-50%,0)`; }
+  if (rMega && rMega.top < vh + 200) { const p = Math.min(1, Math.max(0, (vh - rMega.top) / vh)); mega.style.transform = `translate3d(0,${(14 - p * 14).toFixed(2)}%,0) scale(${(0.94 + p * 0.06).toFixed(4)})`; }
+  stags.forEach((el, i) => { const r = rPc[i]; if (r.bottom < -300 || r.top > vh + 300) return; el.style.translate = `0 ${((r.top + r.height / 2 - vh / 2) * speeds[i]).toFixed(1)}px`; });
+  if (rBig && rBig.bottom > -100 && rBig.top < vh + 100) { const p = (vh * 0.85 - rBig.top) / (vh * 0.55); big.style.setProperty('--w', Math.min(100, Math.max(0, p * 100)).toFixed(1) + '%'); }
   ticking = false;
 }
 const bg = document.getElementById('burger');
 bg.addEventListener('click', () => { const o = document.body.classList.toggle('menu'); bg.setAttribute('aria-expanded', o); });
 document.querySelectorAll('#mnav a').forEach(a => a.addEventListener('click', () => { document.body.classList.remove('menu'); bg.setAttribute('aria-expanded', false); }));
 addEventListener('resize', () => { if (innerWidth > 860) document.body.classList.remove('menu'); });
+{
+  const watch = (sel, cls) => { const el = $(sel); if (!el) return; new IntersectionObserver(([e]) => document.body.classList.toggle(cls, !e.isIntersecting), { rootMargin: '120px' }).observe(el); };
+  watch('.hero', 'hero-off'); watch('.mq', 'mq-off');
+}
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 onScroll();
 
 $$('.abtn').forEach(b => {
-  b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.18}px ${(e.clientY - r.top - r.height / 2) * 0.25}px`; });
-  b.addEventListener('pointerleave', () => { b.style.translate = ''; });
+  let r = null, raf = 0, ex = 0, ey = 0;
+  b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') r = b.getBoundingClientRect(); });
+  b.addEventListener('pointermove', e => {
+    if (!r) return; ex = e.clientX; ey = e.clientY;
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; b.style.translate = `${((ex - r.left - r.width / 2) * 0.18).toFixed(1)}px ${((ey - r.top - r.height / 2) * 0.25).toFixed(1)}px`; });
+  });
+  b.addEventListener('pointerleave', () => { r = null; b.style.translate = ''; });
 });
 
 // ---- spray ----
 (() => {
   const img = document.getElementById('hbot'), cv = document.getElementById('mist'), stage = cv.parentElement, ctx = cv.getContext('2d');
   let P = [], run = false, ac = null;
-  const fit = () => { const r = stage.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+  const fit = () => { const r = stage.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = r.width * d; cv.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
   addEventListener('resize', fit); fit();
   function hiss() {
     try {
@@ -568,8 +614,10 @@ $$('.abtn').forEach(b => {
     vento: ['lemon', 'rose', 'petal', 'petal', 'leaf', 'jasmine', 'peach', 'vanilla', 'amber', 'cardamom']
   }, IM = {};
   Object.keys(ICONS).forEach(n => { const i = new Image(); i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ICONS[n]); IM[n] = i; });
+  const mkPuff = c => { const k = document.createElement('canvas'); k.width = k.height = 64; const x = k.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, `rgba(${c},1)`); g.addColorStop(1, `rgba(${c},0)`); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return k; };
+  const PUFF = { w: mkPuff('255,255,255'), g: mkPuff('214,168,86') };
   let S = [], frun = false;
-  const fitFx = () => { const hr = hero.getBoundingClientRect(), sr = stage.getBoundingClientRect(), d = devicePixelRatio || 1; fx.style.left = (hr.left - sr.left) + 'px'; fx.style.top = (hr.top - sr.top) + 'px'; fx.style.width = hr.width + 'px'; fx.style.height = hr.height + 'px'; fx.width = hr.width * d; fx.height = hr.height * d; fctx.setTransform(d, 0, 0, d, 0, 0); };
+  const fitFx = () => { const hr = hero.getBoundingClientRect(), sr = stage.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); fx.style.left = (hr.left - sr.left) + 'px'; fx.style.top = (hr.top - sr.top) + 'px'; fx.style.width = hr.width + 'px'; fx.style.height = hr.height + 'px'; fx.width = hr.width * d; fx.height = hr.height * d; fctx.setTransform(d, 0, 0, d, 0, 0); };
   function burst() {
     fitFx();
     const hr = hero.getBoundingClientRect(), r = img.getBoundingClientRect(), key = img.src.includes('vento') ? 'vento' : 'iconic', names = SETS[key];
@@ -579,55 +627,59 @@ $$('.abtn').forEach(b => {
       const a = Math.random() * Math.PI * 2, v = 6 + Math.random() * 9, w = 22 + Math.random() * 16;
       S.push({ im, x: cx + Math.cos(a) * 30, y: cy + Math.sin(a) * 60, vx: Math.cos(a) * v * 1.25, vy: Math.sin(a) * v - 1.5, w, h: w * im.naturalHeight / im.naturalWidth, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.14, life: 0, max: 90 + Math.random() * 60 });
     }
-    if (!frun) { frun = true; requestAnimationFrame(ftick); }
+    if (!frun) { frun = true; fLast = 0; requestAnimationFrame(ftick); }
   }
-  function ftick() {
-    const w = fx.width, h = fx.height; fctx.clearRect(0, 0, w, h);
+  let fLast = 0;
+  function ftick(now) {
+    const k = Math.min(2.5, (now - (fLast || now - 16.7)) / 16.667); fLast = now;
+    const d = Math.min(devicePixelRatio || 1, 2), w = fx.width / d, h = fx.height / d; fctx.clearRect(0, 0, w, h);
+    const damp = Math.pow(0.955, k);
     S = S.filter(p => p.life < p.max);
     for (const p of S) {
-      p.life++; p.x += p.vx; p.y += p.vy; p.vx *= 0.955; p.vy = p.vy * 0.955 + 0.16; p.rot += p.vr;
-      const t = p.life / p.max, sc = Math.min(1, p.life / 12) * (1 + t * 0.1), a = t < 0.65 ? 1 : 1 - (t - 0.65) / 0.35;
-      fctx.save(); fctx.globalAlpha = a; fctx.translate(p.x, p.y); fctx.rotate(p.rot); fctx.scale(sc, sc);
-      fctx.shadowColor = 'rgba(60,35,10,.3)'; fctx.shadowBlur = 4; fctx.shadowOffsetY = 2;
-      fctx.drawImage(p.im, -p.w / 2, -p.h / 2, p.w, p.h); fctx.restore();
+      p.life += k; p.x += p.vx * k; p.y += p.vy * k; p.vx *= damp; p.vy = p.vy * damp + 0.16 * k; p.rot += p.vr * k;
+      const t = p.life / p.max, sc = Math.min(1, p.life / 12) * (1 + t * 0.1), a = t < 0.65 ? 1 : Math.max(0, 1 - (t - 0.65) / 0.35);
+      fctx.globalAlpha = a; fctx.setTransform(d * Math.cos(p.rot) * sc, d * Math.sin(p.rot) * sc, -d * Math.sin(p.rot) * sc, d * Math.cos(p.rot) * sc, d * p.x, d * p.y);
+      fctx.drawImage(p.im, -p.w / 2, -p.h / 2, p.w, p.h);
     }
-    if (S.length) requestAnimationFrame(ftick); else { frun = false; fctx.clearRect(0, 0, w, h); }
+    fctx.globalAlpha = 1; fctx.setTransform(d, 0, 0, d, 0, 0);
+    if (S.length) requestAnimationFrame(ftick); else { frun = false; fLast = 0; fctx.clearRect(0, 0, w, h); }
   }
   function spray() {
     burst(); fit();
     const r = img.getBoundingClientRect(), s = stage.getBoundingClientRect();
     const ox = r.left - s.left + r.width * 0.27, oy = r.top - s.top + r.height * 0.045;
-    for (let i = 0; i < 90; i++) {
+    for (let i = 0; i < 64; i++) {
       const a = Math.PI + (Math.random() - 0.5) * 0.7 - 0.12, v = 3 + Math.random() * 6.5;
       P.push({ x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 6 + Math.random() * 8, life: 0, max: 55 + Math.random() * 45, gold: Math.random() < 0.18, delay: Math.random() * 10 });
     }
     const hb = img.parentElement; hb.classList.remove('press'); void hb.offsetWidth; hb.classList.add('press');
-    hiss(); if (!run) { run = true; requestAnimationFrame(tick); }
+    hiss(); if (!run) { run = true; mLast = 0; requestAnimationFrame(tick); }
   }
-  function tick() {
-    const w = cv.width / (devicePixelRatio || 1), h = cv.height / (devicePixelRatio || 1);
+  let mLast = 0;
+  function tick(now) {
+    const k = Math.min(2.5, (now - (mLast || now - 16.7)) / 16.667); mLast = now;
+    const d = Math.min(devicePixelRatio || 1, 2), w = cv.width / d, h = cv.height / d;
     ctx.clearRect(0, 0, w, h);
+    const damp = Math.pow(0.955, k);
     P = P.filter(p => p.life < p.max);
     for (const p of P) {
-      if (p.delay > 0) { p.delay--; continue; }
-      p.life++; p.x += p.vx; p.y += p.vy; p.vx *= 0.955; p.vy = p.vy * 0.955 - 0.01; p.r += 0.8;
+      if (p.delay > 0) { p.delay -= k; continue; }
+      p.life += k; p.x += p.vx * k; p.y += p.vy * k; p.vx *= damp; p.vy = p.vy * damp - 0.01 * k; p.r += 0.8 * k;
       const t = p.life / p.max, a = (1 - t) * (1 - t) * 0.95;
-      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-      const c = p.gold ? "214,168,86" : "255,255,255";
-      g.addColorStop(0, `rgba(${c},${a})`); g.addColorStop(1, `rgba(${c},0)`);
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+      ctx.globalAlpha = a > 0 ? a : 0; ctx.drawImage(p.gold ? PUFF.g : PUFF.w, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
     }
-    if (P.length) requestAnimationFrame(tick); else { run = false; ctx.clearRect(0, 0, w, h); }
+    ctx.globalAlpha = 1;
+    if (P.length) requestAnimationFrame(tick); else { run = false; mLast = 0; ctx.clearRect(0, 0, w, h); }
   }
   img.addEventListener('click', spray);
-  window.__spray = spray; window.__fx = { ICONS, SETS, IM, hiss };
+  window.__spray = spray; window.__fx = { ICONS, SETS, IM, hiss, PUFF };
 })();
 
 // ---- spray on the notes images ----
 (() => {
   const cv = document.createElement('canvas'); cv.id = 'fxTop'; document.body.appendChild(cv);
   const ctx = cv.getContext('2d'); let P = [], run = false;
-  const fit = () => { const d = devicePixelRatio || 1; cv.width = innerWidth * d; cv.height = innerHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+  const fit = () => { const d = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * d; cv.height = innerHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
   addEventListener('resize', fit); fit();
   function pop(x, y, key) {
     const F = window.__fx; if (!F) return; const names = F.SETS[key];
@@ -636,29 +688,33 @@ $$('.abtn').forEach(b => {
       const a = -Math.PI / 2 + (Math.random() - 0.5) * 2.6, v = 5 + Math.random() * 9, w = 24 + Math.random() * 16;
       P.push({ im, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, w, h: w * im.naturalHeight / im.naturalWidth, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.14, life: 0, max: 80 + Math.random() * 50 });
     }
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 28; i++) {
       const a = Math.random() * 6.283, v = 1 + Math.random() * 4;
       P.push({ mist: true, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 0.6, r: 8 + Math.random() * 10, life: 0, max: 40 + Math.random() * 30, gold: Math.random() < 0.2 });
     }
-    F.hiss(); if (!run) { run = true; requestAnimationFrame(tick); }
+    F.hiss(); if (!run) { run = true; tLast = 0; requestAnimationFrame(tick); }
   }
-  function tick() {
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
+  let tLast = 0;
+  function tick(now) {
+    const k = Math.min(2.5, (now - (tLast || now - 16.7)) / 16.667); tLast = now;
+    const d = Math.min(devicePixelRatio || 1, 2), PF = window.__fx.PUFF;
+    ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, innerWidth, innerHeight);
+    const damp = Math.pow(0.955, k), dm = Math.pow(0.95, k);
     P = P.filter(p => p.life < p.max);
     for (const p of P) {
-      p.life++; p.x += p.vx; p.y += p.vy; const t = p.life / p.max;
+      p.life += k; p.x += p.vx * k; p.y += p.vy * k; const t = p.life / p.max;
       if (p.mist) {
-        p.vx *= 0.95; p.vy *= 0.95; p.r += 0.9; const a = (1 - t) * (1 - t) * 0.55, c = p.gold ? '214,168,86' : '255,255,255';
-        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r); g.addColorStop(0, `rgba(${c},${a})`); g.addColorStop(1, `rgba(${c},0)`);
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+        p.vx *= dm; p.vy *= dm; p.r += 0.9 * k; const a = (1 - t) * (1 - t) * 0.55;
+        ctx.globalAlpha = a > 0 ? a : 0; ctx.drawImage(p.gold ? PF.g : PF.w, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
       } else {
-        p.vx *= 0.955; p.vy = p.vy * 0.955 + 0.18; p.rot += p.vr;
-        const sc = Math.min(1, p.life / 10), a = t < 0.65 ? 1 : 1 - (t - 0.65) / 0.35;
-        ctx.save(); ctx.globalAlpha = a; ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(sc, sc);
-        ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 5; ctx.shadowOffsetY = 2; ctx.drawImage(p.im, -p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+        p.vx *= damp; p.vy = p.vy * damp + 0.18 * k; p.rot += p.vr * k;
+        const sc = Math.min(1, p.life / 10), a = t < 0.65 ? 1 : Math.max(0, 1 - (t - 0.65) / 0.35), c = Math.cos(p.rot) * sc, sn = Math.sin(p.rot) * sc;
+        ctx.globalAlpha = a; ctx.setTransform(d * c, d * sn, -d * sn, d * c, d * p.x, d * p.y);
+        ctx.drawImage(p.im, -p.w / 2, -p.h / 2, p.w, p.h); ctx.setTransform(d, 0, 0, d, 0, 0);
       }
     }
-    if (P.length) requestAnimationFrame(tick); else { run = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+    ctx.globalAlpha = 1;
+    if (P.length) requestAnimationFrame(tick); else { run = false; tLast = 0; ctx.clearRect(0, 0, innerWidth, innerHeight); }
   }
   document.querySelectorAll('.nim').forEach(el => el.addEventListener('click', e => pop(e.clientX, e.clientY, el.dataset.scent)));
   window.__pop = pop;

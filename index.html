@@ -409,6 +409,80 @@ body.mq-off .mq .tr{animation-play-state:paused}
 @keyframes ldraw{to{stroke-dashoffset:0}}
 @keyframes ldin{to{opacity:1;transform:none}}
 @media(max-width:600px){.ld{width:180px;height:180px}.ld img{width:110px}}
+
+/* lighter menu button + menu text to match the brand on the left */
+.burger svg{width:36px;height:36px}
+.burger .line{stroke-width:2;stroke:var(--ink)}
+.mnav a{font-family:var(--serif)!important;font-weight:400!important;font-size:20px!important;letter-spacing:0;color:var(--ink)}
+.mnav a.mo{font-family:var(--sans)!important;font-weight:500!important;font-size:15px!important;color:#fff;letter-spacing:.02em}
+
+@media(max-width:860px){
+  nav .brand .bn{display:none}
+  nav .brand .lg{height:62px!important;margin-right:0!important}
+}
+
+/* nav icons: thin line icons */
+.ni{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pill a,.navr .cart,.mnav a{display:inline-flex;align-items:center;gap:8px}
+.pill a{padding:8px 16px}
+.navr .cart .ni{width:17px;height:17px}
+.mnav a{gap:14px}
+.mnav a .ni{width:20px;height:20px;color:var(--brown);stroke-width:1.5}
+.mnav a.mo{justify-content:center}
+.mnav a.mo .ni{color:#fff}
+@media(max-width:1000px){.pill a{padding:8px 12px}}
+@media(max-width:420px){.navr .cart{display:none!important}}
+
+/* bolder order buttons */
+.mnav a.mo{font-weight:700!important;font-size:16px!important}
+.navr .cart,.navr .cart span{font-weight:600}
+
+/* bottle swing swap */
+.hb{position:relative}
+.hbimg.ghost{position:absolute;left:50%;top:0;animation:none!important;transition:none!important;opacity:1;transform:translateX(-50%);transform-origin:50% 100%;z-index:3;pointer-events:none}
+.hbimg{transform-origin:50% 100%}
+
+/* orbit swap */
+.hbimg.orb{transition:none!important;position:relative;will-change:transform,opacity}
+.hbimg.ghost.orb{position:absolute;transform-origin:50% 100%}
+
+
+/* header ORDER button: empty outline at rest; on hover a green circle rises from below and fills it (same motion as the WhatsApp "Log in" button) */
+.navr .cart{position:relative;overflow:hidden;isolation:isolate;z-index:1;cursor:pointer;white-space:pre;text-align:center;
+  border:1px solid var(--brown)!important;border-radius:50px;padding:11px 22px;line-height:16px;font-weight:500;
+  background:transparent!important;color:var(--brown)!important;box-shadow:none!important;
+  transition:color .33s linear .5s,border-color .5s ease-out,background-color .33s linear!important}
+.navr .cart::before{display:none!important}
+.navr .cart::after{content:"";position:absolute;top:0;width:100%;min-width:167px;height:167px;border-radius:50%;background:#2e9d57;z-index:-1;
+  transform:scale(1) translateY(67px);transition:transform 1s cubic-bezier(.66,0,.34,1)}
+.navr .cart:hover,.navr .cart:focus-visible{background:#2e9d57!important;border-color:#2e9d57!important;color:#fff!important;transition-delay:.5s!important}
+.navr .cart:hover::after,.navr .cart:focus-visible::after{transform:scale(1.47) translateY(0)}
+.navr .cart:active{background:#25803f!important;border-color:#25803f!important;transition:none!important}
+.navr .cart:active::after{background:#25803f;transition:background 0s}
+
+.navr .cart{display:inline-flex!important;align-items:center;gap:10px}
+.navr .cart .ni{width:24px!important;height:24px!important;stroke-width:1.5}
+.mnav a.mo .ni{width:24px!important;height:24px!important}
+@media(max-width:860px){.navr .cart{display:none!important}}
+
+/* scroll-spy: sliding brown highlight */
+.pill{position:relative}
+.pill .ind{position:absolute;left:0;top:5px;bottom:5px;width:0;border-radius:30px;background:var(--brown);opacity:0;z-index:0;pointer-events:none;
+  transition:transform .6s cubic-bezier(.65,0,.25,1),width .6s cubic-bezier(.65,0,.25,1),opacity .3s}
+.pill a{position:relative;z-index:1}
+.pill a.on{background:transparent;color:#fff}
+.pill a:hover:not(.on){background:rgba(122,69,36,.12);color:var(--brown)}
+.pill a{transition:color .35s,background .3s}
+.mnav a.on{background:var(--cream);color:var(--brown)}
+.mnav a.on .ni{color:var(--brown)}
+
+/* hero order button: bag icon in front of the text */
+.txt .abtn{padding:15px 56px 15px 30px}
+.txt .abtn .text{display:inline-flex;align-items:center;gap:10px;transform:none}
+.abtn svg.bag{position:static;width:20px;height:20px;fill:currentColor;flex:none;margin-right:10px;transition:fill .8s}
+.txt .abtn:hover .text{transform:none}
+.abtn svg.bag{fill:var(--brown)}.abtn:hover svg.bag{fill:#fff}
+@media(max-width:860px){.txt .abtn svg.bag{display:none}.txt .abtn{padding:15px 38px}}
 </style>
 </head>
 <body>
@@ -417,17 +491,17 @@ body.mq-off .mq .tr{animation-play-state:paused}
 
 <header class="hero" id="top">
   <nav><div class="wrap in">
-    <a class="brand" href="#top"><img decoding="async" class="lg" src="assets/logo.png" alt="">Lyon Coco</a>
-    <div class="pill"><a class="on" href="#top">Home</a><a href="#about">About</a><a href="#collection">Uses</a><a href="#product">Products</a><a href="#say">Reviews</a></div>
-    <div class="navr"><a class="cart wa" href="#">Order (WhatsApp)</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 32 32"><path class="line line-top-bottom" d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"/><path class="line" d="M7 16 27 16"/></svg></button></div>
+    <a class="brand" href="#top" aria-label="Lyon Coco"><img decoding="async" class="lg" src="assets/logo.png" alt=""><span class="bn">Lyon Coco</span></a>
+    <div class="pill"><i class="ind" aria-hidden="true"></i><a class="on" href="#top"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/></svg><span>Home</span></a><a href="#about"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2"/><circle cx="12" cy="7.9" r=".6" fill="currentColor"/></svg><span>About</span></a><a href="#collection"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>Uses</span></a><a href="#product"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Products</span></a><a href="#say"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.8 2.5 5.1 5.6.8-4 4 .9 5.6L12 16.6 7 19.3l.9-5.6-4-4 5.6-.8L12 3.8Z"/></svg><span>Reviews</span></a></div>
+    <div class="navr"><a class="cart wa" href="#"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.8A8 8 0 0 1 8.1 18.7L4 20l1.3-3.9A8 8 0 1 1 20 11.8Z"/><path d="M9.2 8.9c.2 2.6 2.3 4.7 5 5.4l1.1-1.2-1.8-.9-.8.6c-.9-.4-1.600-1.100-2-2l.6-.8-.9-1.800-1.200 .7Z" fill="currentColor" stroke="none"/></svg><span>Order on WhatsApp</span></a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 32 32"><path class="line line-top-bottom" d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"/><path class="line" d="M7 16 27 16"/></svg></button></div>
   </div>
-    <div class="mnav" id="mnav"><a href="#top">Home</a><a href="#about">About</a><a href="#collection">Uses</a><a href="#product">Products</a><a href="#notes">Notes</a><a href="#say">Reviews</a><a class="wa mo" href="#">Order on WhatsApp</a></div></nav>
+    <div class="mnav" id="mnav"><a href="#top"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/></svg><span>Home</span></a><a href="#about"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2"/><circle cx="12" cy="7.9" r=".6" fill="currentColor"/></svg><span>About</span></a><a href="#collection"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>Uses</span></a><a href="#product"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Products</span></a><a href="#notes"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14Z"/><path d="M5 19 13 11"/></svg><span>Notes</span></a><a href="#say"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.8 2.5 5.1 5.6.8-4 4 .9 5.6L12 16.6 7 19.3l.9-5.6-4-4 5.6-.8L12 3.8Z"/></svg><span>Reviews</span></a><a class="wa mo" href="#"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.8A8 8 0 0 1 8.1 18.7L4 20l1.3-3.9A8 8 0 1 1 20 11.8Z"/><path d="M9.2 8.9c.2 2.6 2.3 4.7 5 5.4l1.1-1.2-1.8-.9-.8.6c-.9-.4-1.600-1.100-2-2l.6-.8-.9-1.800-1.200 .7Z" fill="currentColor" stroke="none"/></svg><span>Order on WhatsApp</span></a></div></nav>
   <div class="wrap">
     <div class="txt">
       <h1><span class="ln"><span>Not a <span class="fl">✲</span></span></span><span class="ln"><span>fragrance.</span></span><span class="ln"><span>A statement.</span></span></h1>
       <p id="hp">Iconic is an Oriental Gourmand air freshener for your home and car. Warm, sweet and effortlessly captivating.</p>
       <div class="sw"><button class="on" data-p="iconic">Iconic</button><button data-p="vento">Vento</button></div>
-      <a class="abtn wa" href="#"><svg viewBox="0 0 24 24" class="arr-2" xmlns="http://www.w3.org/2000/svg"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"/></svg><span class="text">Order now</span><span class="circle"></span><svg viewBox="0 0 24 24" class="arr-1" xmlns="http://www.w3.org/2000/svg"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"/></svg></a>
+      <a class="abtn wa" href="#"><svg viewBox="0 0 24 24" class="arr-2" xmlns="http://www.w3.org/2000/svg"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"/></svg><svg class="bag" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7V6a6 6 0 0 1 12 0v1h2.2l.8 14H3l.8-14H6Zm2 0h8V6a4 4 0 0 0-8 0v1Zm-2.1 2-.6 10h13.4l-.6-10H6Zm3.1 3v1a3 3 0 0 0 6 0v-1h-2v1a1 1 0 0 1-2 0v-1H9Z"/></svg><span class="text">Order now</span><span class="circle"></span><svg viewBox="0 0 24 24" class="arr-1" xmlns="http://www.w3.org/2000/svg"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"/></svg></a>
     </div>
     
     <div class="hstage"><div class="ring"></div><span class="spk" style="left:8%;top:62%;font-size:20px">✦</span><span class="spk" style="right:6%;top:18%;font-size:28px;animation-delay:1.2s">✦</span><canvas id="fx"></canvas><canvas id="mist"></canvas><div class="hb"><img decoding="async" id="hbot" class="hbimg" src="assets/iconic-cut.png" alt="Lyon Coco air freshener"></div></div>
@@ -509,7 +583,7 @@ body.mq-off .mq .tr{animation-play-state:paused}
     </div>
     <div class="cols">
       <div><a class="brand" href="#top"><img decoding="async" class="lg" src="assets/logo.png" alt="">Lyon Coco</a>Not a fragrance. A statement.<br>Pakistan's #1 air freshener for Car, Home and Beyond.</div>
-      <div><h4>Quick links</h4><a href="#top">Home</a><a href="#about">About us</a><a href="#collection">Uses</a><a href="#product">Iconic</a></div>
+      <div><h4>Quick links</h4><a href="#top"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/></svg><span>Home</span></a><a href="#about">About us</a><a href="#collection"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>Uses</span></a><a href="#product">Iconic</a></div>
       <div><h4>Order</h4><a class="wa" href="#">WhatsApp</a><a href="https://www.instagram.com/lyoncoco.official/" target="_blank" rel="noopener">Instagram DM</a><a href="https://www.facebook.com/people/Lyon-Coco/61591883206422/?ref=PROFILE_EDIT_xav_ig_profile_page_web" target="_blank" rel="noopener">Facebook</a></div>
       <div><h4>Location</h4>Karachi, Pakistan</div>
     </div>
@@ -526,13 +600,86 @@ const INFO = {
   iconic: ['Iconic', 'Oriental Gourmand air freshener for Home & Car', 'Iconic is an Oriental Gourmand air freshener for your home and car. Warm, sweet and effortlessly captivating.'],
   vento: ['Vento', 'Fresh Floral Woody Musk air freshener for Home & Car', 'Vento is a Fresh Floral Woody Musk air freshener. Crisp citrus, a soft rose heart and a smooth woody base with a touch of vanilla.']
 };
+// bottle swap: the bottles travel round the gold disc like a carousel.
+// The old one swings round and slips BEHIND the disc, the next one comes round from behind it. Always the same direction.
+let orbitJob = null;
+function swapBottle(hb, src, key) {
+  if (orbitJob) orbitJob.finish();
+  if (hb.getAttribute('src') === src) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pre = new Image(); pre.src = src;
+  const run = () => {
+    if (reduce || !hb.animate) { hb.src = src; return; }
+    const wrap = hb.parentElement, stage = wrap.closest('.hstage');
+    document.querySelectorAll('.hbimg.ghost').forEach(g => g.remove());
+    // measure with no transforms applied
+    const box = hb.getBoundingClientRect(), st = stage.getBoundingClientRect();
+    const w = box.width, h = box.height;
+    const discD = parseFloat(getComputedStyle(stage, '::before').width) || Math.min(520, st.width * 0.86);
+    const Rd = discD / 2;
+    const Qx = st.left + st.width / 2 - box.left, Qy = st.top + st.height / 2 - box.top;   // disc centre inside the bottle box
+    const R = Math.min(Rd + w * 0.55, st.width / 2 + w * 0.15);
+    const ghost = hb.cloneNode(); ghost.removeAttribute('id'); ghost.classList.add('ghost');
+    ghost.style.cssText = `left:${hb.offsetLeft}px;top:${hb.offsetTop}px;width:${w}px;height:${h}px`;
+    ghost.style.translate = getComputedStyle(hb).translate;
+    wrap.appendChild(ghost);
+    hb.src = src;
+    const items = [{ el: ghost, th0: 0 }, { el: hb, th0: Math.PI }];
+    items.forEach(it => { it.el.classList.add('orb'); });
+    const ss = x => x * x * (3 - 2 * x), clamp = x => Math.max(0, Math.min(1, x));
+    const place = (it, th) => {
+      const d = Math.cos(th), x = R * Math.sin(th), y = -(1 - d) * 0.5 * 26, sc = 0.66 + 0.34 * (d + 1) / 2;
+      it.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${sc.toFixed(3)})`;
+      it.el.style.zIndex = d >= 0 ? 6 : 1;
+      it.el.style.opacity = ss(clamp((d + 0.55) / 0.55)).toFixed(3);
+      // hidden by the disc while on the far side: only the part outside the disc stays visible
+      const occ = ss(clamp((0.18 - d) / 0.36));
+      if (occ <= 0.001) { it.el.style.webkitMaskImage = it.el.style.maskImage = 'none'; return; }
+      const px = w / 2 + (Qx - x - w / 2) / sc, py = h + (Qy - y - h) / sc, rl = Rd / sc;
+      const g = `radial-gradient(circle at ${px.toFixed(1)}px ${py.toFixed(1)}px, rgba(0,0,0,${(1 - occ).toFixed(3)}) ${rl.toFixed(1)}px, #000 ${(rl + 1.5).toFixed(1)}px)`;
+      it.el.style.webkitMaskImage = it.el.style.maskImage = g;
+    };
+    const DUR = 1750, t0 = performance.now();
+    let raf = 0, done = false;
+    const finish = (natural) => {
+      if (done) return; done = true; cancelAnimationFrame(raf);
+      ghost.remove();
+      ['transform', 'zIndex', 'opacity', 'webkitMaskImage', 'maskImage'].forEach(k => hb.style[k] = '');
+      hb.classList.remove('orb'); orbitJob = null;
+      // the new bottle has arrived in front: give it a spray, just like a manual click
+      if (natural === true && !document.hidden) {
+        const r = stage.getBoundingClientRect();
+        if (r.bottom > 80 && r.top < innerHeight - 80) setTimeout(() => { if (!orbitJob && window.__spray) window.__spray(true); }, 150);
+      }
+    };
+    orbitJob = { finish };
+    const frame = now => {
+      const t = clamp((now - t0) / DUR), e = -(Math.cos(Math.PI * t) - 1) / 2;
+      items.forEach(it => place(it, it.th0 + e * Math.PI));
+      if (t < 1) raf = requestAnimationFrame(frame); else finish(true);
+    };
+    place(items[0], 0); place(items[1], Math.PI);
+    raf = requestAnimationFrame(frame);
+  };
+  (pre.decode ? pre.decode() : Promise.resolve()).then(run, run);
+}
 document.querySelectorAll('.sw button').forEach(b => b.addEventListener('click', () => {
   const k = b.dataset.p, hb = document.getElementById('hbot'), src = k === 'vento' ? 'assets/vento-cut.png' : 'assets/iconic-cut.png';
-  hb.classList.add('swap'); setTimeout(() => { hb.src = src; hb.classList.remove('swap'); }, 350);
+  swapBottle(hb, src, k);
   document.querySelectorAll('.sw button').forEach(x => x.classList.toggle('on', x === b));
   document.getElementById('hp').textContent = INFO[k][2];
   
 }));
+// auto-switch the hero bottle every 5 seconds (pauses off-screen, in a hidden tab, while spraying; restarts after a manual click)
+{
+  const btns = [...document.querySelectorAll('.sw button')];
+  let timer = null, heroSeen = true;
+  const next = () => { if (document.hidden || !heroSeen || document.body.classList.contains('menu')) return; const i = btns.findIndex(b => b.classList.contains('on')); btns[(i + 1) % btns.length].click(); };
+  const start = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(next, 5000); };
+  btns.forEach(b => b.addEventListener('click', e => { if (e.isTrusted) start(); }));
+  new IntersectionObserver(([e]) => { heroSeen = e.isIntersecting; }, { threshold: 0.2 }).observe(document.querySelector('.hero'));
+  start();
+}
 document.getElementById('nl').addEventListener('submit', e => {
   e.preventDefault();
   const t = document.getElementById('msg').value.trim() || "Hi Lyon Coco, I'd like to order Iconic.";
@@ -593,19 +740,80 @@ $$('.abtn').forEach(b => {
   b.addEventListener('pointerleave', () => { r = null; b.style.translate = ''; });
 });
 
+// scroll-spy: the highlighted nav button follows the section you are in (the brown pill slides across)
+{
+  const pill = $('.pill'), ind = $('.pill .ind');
+  const pillLinks = [...pill.querySelectorAll('a')], menuLinks = [...document.querySelectorAll('#mnav a:not(.mo)')];
+  const ids = ['top', 'about', 'collection', 'product', 'notes', 'say'].filter(id => document.getElementById(id));
+  const moveInd = a => {
+    if (!a || !ind) return;
+    ind.style.width = a.offsetWidth + 'px';
+    ind.style.transform = `translateX(${a.offsetLeft}px)`;
+    ind.style.opacity = 1;
+  };
+  let cur = null;
+  const set = id => {
+    if (id === cur) return; cur = id;
+    // the pill has no "Notes" button: keep the section before it lit
+    let pid = id, k = ids.indexOf(pid);
+    while (k > 0 && !pillLinks.some(a => a.getAttribute('href') === '#' + ids[k])) k--;
+    pid = ids[k];
+    pillLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + pid));
+    menuLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+    moveInd(pillLinks.find(a => a.classList.contains('on')));
+  };
+  const pick = () => {
+    const mark = innerHeight * 0.4; let found = ids[0];
+    for (const id of ids) { if (document.getElementById(id).getBoundingClientRect().top <= mark) found = id; }
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) found = ids[ids.length - 1];
+    set(found);
+  };
+  let t = false;
+  addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(() => { t = false; pick(); }); } }, { passive: true });
+  addEventListener('resize', () => { moveInd(pillLinks.find(a => a.classList.contains('on'))); });
+  document.fonts && document.fonts.ready.then(() => { moveInd(pillLinks.find(a => a.classList.contains('on'))); });
+  addEventListener('load', () => { moveInd(pillLinks.find(a => a.classList.contains('on'))); pick(); });
+  pick(); moveInd(pillLinks.find(a => a.classList.contains('on')));
+}
 // ---- spray ----
 (() => {
   const img = document.getElementById('hbot'), cv = document.getElementById('mist'), stage = cv.parentElement, ctx = cv.getContext('2d');
   let P = [], run = false, ac = null;
   const fit = () => { const r = stage.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = r.width * d; cv.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
   addEventListener('resize', fit); fit();
-  function hiss() {
+  let noiseBuf = null, lastHiss = -9;
+  // hero sounds go through their own volume bus: faded to silence when the hero is scrolled away, faded back in when it returns
+  let bus = null, heroVisible = true;
+  const heroBus = () => { if (!bus) { bus = ac.createGain(); bus.gain.value = heroVisible ? 1 : 0; bus.connect(ac.destination); } return bus; };
+  new IntersectionObserver(([e]) => {
+    heroVisible = heroInView();
+    if (bus) bus.gain.setTargetAtTime(heroVisible ? 1 : 0, ac.currentTime, heroVisible ? 0.2 : 0.12);
+  }, { threshold: [0, 0.05, 0.15, 0.3, 0.5, 0.8] }).observe(document.querySelector('.hero'));
+  const heroInView = () => { const r = hero.getBoundingClientRect(); return r.bottom > 140 && r.top < innerHeight - 140; };
+  function hiss(force) {
     try {
       ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-      const n = ac.sampleRate * 0.45, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
-      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 1.6);
-      const src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
-      f.type = 'highpass'; f.frequency.value = 2500; g.gain.value = 0.09; src.buffer = b; src.connect(f); f.connect(g); g.connect(ac.destination); src.start();
+      if (ac.state === 'suspended') ac.resume();
+      const now = ac.currentTime;
+      if (!force && !heroInView()) return;          // hero is out of view: stay silent
+      if (now - lastHiss < 1.0) return;           // never play twice on top of each other
+      lastHiss = now;
+      if (!noiseBuf) {
+        const n = Math.floor(ac.sampleRate * 1.2); noiseBuf = ac.createBuffer(1, n, ac.sampleRate);
+        const d = noiseBuf.getChannelData(0); let lp = 0;
+        for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; lp = lp * 0.35 + w * 0.65; d[i] = lp; }
+      }
+      const src = ac.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+      const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1500;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.5;
+      bp.frequency.setValueAtTime(5200, now); bp.frequency.exponentialRampToValueAtTime(3400, now + 0.8);
+      const lo = ac.createBiquadFilter(); lo.type = 'lowpass'; lo.frequency.value = 8000;
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.14, now + 0.11);          // soft attack
+      g.gain.setTargetAtTime(0.0001, now + 0.16, 0.17);           // one smooth fade-out
+      src.connect(hp); hp.connect(bp); bp.connect(lo); lo.connect(g); g.connect(force ? ac.destination : heroBus());
+      src.start(now, Math.random() * 0.3); src.stop(now + 1.1);
     } catch (e) {}
   }
   const fx = document.getElementById('fx'), fctx = fx.getContext('2d'), hero = stage.closest('.hero');
@@ -639,8 +847,8 @@ $$('.abtn').forEach(b => {
     const cx = r.left - hr.left + r.width * 0.5, cy = r.top - hr.top + r.height * 0.42;
     for (let i = 0; i < 22; i++) {
       const im = IM[names[(Math.random() * names.length) | 0]]; if (!im.complete || !im.naturalWidth) continue;
-      const a = Math.random() * Math.PI * 2, v = 6 + Math.random() * 9, w = 22 + Math.random() * 16;
-      S.push({ im, x: cx + Math.cos(a) * 30, y: cy + Math.sin(a) * 60, vx: Math.cos(a) * v * 1.25, vy: Math.sin(a) * v - 1.5, w, h: w * im.naturalHeight / im.naturalWidth, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.14, life: 0, max: 90 + Math.random() * 60 });
+      const a = Math.random() * Math.PI * 2, v = 4.5 + Math.random() * 6.5, w = 22 + Math.random() * 16;
+      S.push({ im, x: cx + Math.cos(a) * 30, y: cy + Math.sin(a) * 60, vx: Math.cos(a) * v * 1.25, vy: Math.sin(a) * v - 1.5, w, h: w * im.naturalHeight / im.naturalWidth, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.14, life: 0, max: 100 + Math.random() * 60, delay: Math.random() * 12 });
     }
     if (!frun) { frun = true; fLast = 0; requestAnimationFrame(ftick); }
   }
@@ -651,24 +859,28 @@ $$('.abtn').forEach(b => {
     const damp = Math.pow(0.955, k);
     S = S.filter(p => p.life < p.max);
     for (const p of S) {
+      if (p.delay > 0) { p.delay -= k; continue; }
       p.life += k; p.x += p.vx * k; p.y += p.vy * k; p.vx *= damp; p.vy = p.vy * damp + 0.16 * k; p.rot += p.vr * k;
-      const t = p.life / p.max, sc = Math.min(1, p.life / 12) * (1 + t * 0.1), a = t < 0.65 ? 1 : Math.max(0, 1 - (t - 0.65) / 0.35);
+      const t = p.life / p.max, u = Math.min(1, p.life / 16), sc = (1 - Math.pow(1 - u, 3)) * (1 + t * 0.1), f = t < 0.6 ? 0 : (t - 0.6) / 0.4, a = 1 - f * f * (3 - 2 * f);
       fctx.globalAlpha = a; fctx.setTransform(d * Math.cos(p.rot) * sc, d * Math.sin(p.rot) * sc, -d * Math.sin(p.rot) * sc, d * Math.cos(p.rot) * sc, d * p.x, d * p.y);
       fctx.drawImage(p.im, -p.w / 2, -p.h / 2, p.w, p.h);
     }
     fctx.globalAlpha = 1; fctx.setTransform(d, 0, 0, d, 0, 0);
     if (S.length) requestAnimationFrame(ftick); else { frun = false; fLast = 0; fctx.clearRect(0, 0, w, h); }
   }
-  function spray() {
+  let lastSprayT = -9999;
+  function spray(silent) {
+    const tn = performance.now(); if (tn - lastSprayT < 900) return; lastSprayT = tn;
     burst(); fit();
     const r = img.getBoundingClientRect(), s = stage.getBoundingClientRect();
     const ox = r.left - s.left + r.width * 0.27, oy = r.top - s.top + r.height * 0.045;
     for (let i = 0; i < 64; i++) {
-      const a = Math.PI + (Math.random() - 0.5) * 0.7 - 0.12, v = 3 + Math.random() * 6.5;
-      P.push({ x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 6 + Math.random() * 8, life: 0, max: 55 + Math.random() * 45, gold: Math.random() < 0.18, delay: Math.random() * 10 });
+      const a = Math.PI + (Math.random() - 0.5) * 0.7 - 0.12, v = 2 + Math.random() * 4.5;
+      P.push({ x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 6 + Math.random() * 8, life: 0, max: 70 + Math.random() * 50, gold: Math.random() < 0.18, delay: Math.random() * 30 });
     }
     const hb = img.parentElement; hb.classList.remove('press'); void hb.offsetWidth; hb.classList.add('press');
-    hiss(); if (!run) { run = true; mLast = 0; requestAnimationFrame(tick); }
+    if (silent !== true) hiss();
+    if (!run) { run = true; mLast = 0; requestAnimationFrame(tick); }
   }
   let mLast = 0;
   function tick(now) {
@@ -679,14 +891,14 @@ $$('.abtn').forEach(b => {
     P = P.filter(p => p.life < p.max);
     for (const p of P) {
       if (p.delay > 0) { p.delay -= k; continue; }
-      p.life += k; p.x += p.vx * k; p.y += p.vy * k; p.vx *= damp; p.vy = p.vy * damp - 0.01 * k; p.r += 0.8 * k;
-      const t = p.life / p.max, a = (1 - t) * (1 - t) * 0.95;
+      p.life += k; p.x += p.vx * k; p.y += p.vy * k; p.vx *= damp; p.vy = p.vy * damp - 0.01 * k; p.r += 0.6 * k;
+      const t = p.life / p.max, fi = Math.min(1, t / 0.12), a = fi * fi * (3 - 2 * fi) * (1 - t) * (1 - t) * 0.9;
       ctx.globalAlpha = a > 0 ? a : 0; ctx.drawImage(p.gold ? PUFF.g : PUFF.w, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
     }
     ctx.globalAlpha = 1;
     if (P.length) requestAnimationFrame(tick); else { run = false; mLast = 0; ctx.clearRect(0, 0, w, h); }
   }
-  img.addEventListener('click', spray);
+  img.addEventListener('click', () => spray());
   window.__spray = spray; window.__fx = { ICONS, SETS, IM, hiss, PUFF };
 })();
 
@@ -707,7 +919,7 @@ $$('.abtn').forEach(b => {
       const a = Math.random() * 6.283, v = 1 + Math.random() * 4;
       P.push({ mist: true, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 0.6, r: 8 + Math.random() * 10, life: 0, max: 40 + Math.random() * 30, gold: Math.random() < 0.2 });
     }
-    F.hiss(); if (!run) { run = true; tLast = 0; requestAnimationFrame(tick); }
+    F.hiss(true); if (!run) { run = true; tLast = 0; requestAnimationFrame(tick); }
   }
   let tLast = 0;
   function tick(now) {

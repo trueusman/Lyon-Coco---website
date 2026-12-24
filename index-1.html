@@ -394,10 +394,25 @@ body.mq-off .mq .tr{animation-play-state:paused}
   .ring{animation:none}
   .ring::after,.spk{animation-duration:6s}
 }
+
+/* loader logo in a round badge */
+#pre .lc{width:190px!important;height:190px!important;border-radius:50%!important;object-fit:contain!important;padding:40px!important;background:#fff!important;border:1.5px solid var(--brown)!important;box-shadow:0 12px 40px rgba(122,69,36,.18);mix-blend-mode:normal!important;display:block}
+@media(max-width:600px){#pre .lc{width:150px!important;height:150px!important;padding:34px!important}}
+
+/* loader: logo centred in a drawn circle */
+.ld{position:relative;width:210px;height:210px;display:grid;place-items:center}
+.ld svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ld circle{fill:none;stroke:var(--brown);stroke-width:1.4}
+.ld .t{opacity:.16}
+.ld .r{stroke-dasharray:603;stroke-dashoffset:603;stroke-linecap:round;animation:ldraw 1.9s cubic-bezier(.65,0,.25,1) .1s forwards}
+.ld img{width:128px;height:auto;display:block;opacity:0;transform:scale(.92);animation:ldin .9s cubic-bezier(.2,.7,.2,1) .2s forwards}
+@keyframes ldraw{to{stroke-dashoffset:0}}
+@keyframes ldin{to{opacity:1;transform:none}}
+@media(max-width:600px){.ld{width:180px;height:180px}.ld img{width:110px}}
 </style>
 </head>
 <body>
-<div id="pre"><img decoding="async" class="lc" src="assets/logo.png" alt="Lyon Coco"><small>LYON COCO</small></div>
+<div id="pre"><div class="ld"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="t" cx="100" cy="100" r="96"/><circle class="r" cx="100" cy="100" r="96"/></svg><img src="assets/logo.png" alt="Lyon Coco"></div></div>
 <div id="prog"></div>
 
 <header class="hero" id="top">

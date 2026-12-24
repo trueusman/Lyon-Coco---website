@@ -483,6 +483,31 @@ body.mq-off .mq .tr{animation-play-state:paused}
 .txt .abtn:hover .text{transform:none}
 .abtn svg.bag{fill:var(--brown)}.abtn:hover svg.bag{fill:#fff}
 @media(max-width:860px){.txt .abtn svg.bag{display:none}.txt .abtn{padding:15px 38px}}
+
+/* collection tiles: icons that fit each place - a car driving past, things for the go, and room things rising like scent */
+.t .im{position:relative}
+.ico-fx{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.ico-fx .fiw{position:absolute;bottom:-40px;width:30px;height:30px;opacity:0;animation:fiRise var(--t,9s) linear var(--d,0s) infinite}
+.ico-fx .fi{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+@keyframes fiRise{0%{transform:translate3d(0,0,0) rotate(-6deg) scale(.85);opacity:0}14%{opacity:.85}55%{transform:translate3d(10px,-250px,0) rotate(5deg) scale(1)}85%{opacity:.7}100%{transform:translate3d(-8px,-520px,0) rotate(-4deg) scale(1.05);opacity:0}}
+.k-car{color:#7a4524}.k-go{color:#7a4524}.k-room{color:#e0b66c}
+.k-go .fi{stroke:#fff9ec}
+.k-car .fiw{opacity:0}
+.road{position:absolute;left:0;right:0;bottom:16px;height:44px}
+.road .line{position:absolute;left:0;right:0;bottom:2px;height:2px;opacity:.55;
+  background:repeating-linear-gradient(90deg,#7a4524 0 14px,transparent 14px 30px);animation:roadMove .7s linear infinite}
+@keyframes roadMove{to{background-position:-30px 0}}
+.road .car{position:absolute;bottom:3px;left:-20%;width:78px;height:39px;fill:none;stroke:#3a2418;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:carDrive 7s cubic-bezier(.45,.05,.55,.95) infinite}
+@keyframes carDrive{0%{left:-24%}100%{left:108%}}
+.road .car .wl{transform-box:fill-box;transform-origin:center;animation:wlSpin .55s linear infinite}
+@keyframes wlSpin{to{transform:rotate(360deg)}}
+body.coll-off .ico-fx *,body.coll-off .ico-fx{animation-play-state:paused!important}
+@media(max-width:860px){.road .car{width:62px;height:31px}.ico-fx .fiw{width:26px;height:26px}}
+
+/* middle tile: the photo is light, so use dark icons on soft white chips */
+.k-go .fiw{width:40px;height:40px;padding:8px;border-radius:50%;background:rgba(255,255,255,.82);box-shadow:0 6px 18px rgba(58,36,24,.18)}
+.k-go .fi{stroke:#5a3a22;stroke-width:1.7}
+@media(max-width:860px){.k-go .fiw{width:36px;height:36px;padding:7px}}
 </style>
 </head>
 <body>
@@ -530,9 +555,9 @@ body.mq-off .mq .tr{animation-play-state:paused}
       <a class="abtn wa" href="#" data-tip="Order now" aria-label="Order now"><svg viewBox="0 0 24 24" class="arr-2" xmlns="http://www.w3.org/2000/svg"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"/></svg><span class="text">Order now</span><span class="circle"></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7V6a6 6 0 0 1 12 0v1h2.2l.8 14H3l.8-14H6Zm2 0h8V6a4 4 0 0 0-8 0v1Zm-2.1 2-.6 10h13.4l-.6-10H6Zm3.1 3v1a3 3 0 0 0 6 0v-1h-2v1a1 1 0 0 1-2 0v-1H9Z"/></svg><svg viewBox="0 0 24 24" class="arr-1" xmlns="http://www.w3.org/2000/svg"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"/></svg></a>
     </div>
     <div class="row3">
-      <div class="t t1 reveal"><div class="im"><img loading="lazy" decoding="async" class="cut" src="assets/vento-cut.png" alt="Vento"></div><div class="cp"><div><b>For your Car</b><small>Seats, mats and cabin.<br>Fresh from the first drive.</small></div><span class="up">↗</span></div></div>
-      <div class="t t2 reveal"><div class="im"><img loading="lazy" decoding="async" class="real" src="assets/model.jpg" alt="Lyon Coco"></div><div class="cp"><div><b>Beyond</b><small>Carry it with you. Gifts, the office, the<br>gym bag, a signature wherever you go.</small></div><span class="up">↗</span></div></div>
-      <div class="t t3 reveal"><div class="lab"><span>For your Home</span><span>↗</span></div><div class="im"><img loading="lazy" decoding="async" class="real" src="assets/iconic.jpg" alt="Iconic"></div></div>
+      <div class="t t1 reveal"><div class="im"><img loading="lazy" decoding="async" class="cut" src="assets/vento-cut.png" alt="Vento"><div class="ico-fx k-car" aria-hidden="true"><span class="fiw" style="left:10%;--d:0.0s;--t:8.0s"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M3.5 12H10M14 12h6.5M12 14v6.5"/></svg></span><span class="fiw" style="left:30%;--d:1.7s;--t:9.4s"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.500 6.500 0 0 1 13 0c0 5-6.500 11-6.500 11Z"/><circle cx="12" cy="10" r="2.300"/></svg></span><span class="fiw" style="left:50%;--d:3.4s;--t:10.8s"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg></span><span class="fiw" style="left:68%;--d:5.1s;--t:8.0s"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M3.5 12H10M14 12h6.5M12 14v6.5"/></svg></span><span class="fiw" style="left:86%;--d:6.8s;--t:9.4s"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.500 6.500 0 0 1 13 0c0 5-6.500 11-6.500 11Z"/><circle cx="12" cy="10" r="2.300"/></svg></span><div class="road"><span class="line"></span><svg class="car" viewBox="0 0 48 24" aria-hidden="true"><path d="M4 17v-4.500l5-1.500 4-5h17l6 5 7 1.500V17h-5M10 17H4M33 17H18"/><path d="M14 11l3-4h6v4M26 7v4h8"/><g class="wl"><circle cx="14" cy="18" r="3.600"/><path d="M14 15.400v5.200M11.400 18h5.200"/></g><g class="wl"><circle cx="36" cy="18" r="3.600"/><path d="M36 15.400v5.200M33.400 18h5.200"/></g></svg></div></div></div><div class="cp"><div><b>For your Car</b><small>Seats, mats and cabin.<br>Fresh from the first drive.</small></div><span class="up">↗</span></div></div>
+      <div class="t t2 reveal"><div class="im"><img loading="lazy" decoding="async" class="real" src="assets/model.jpg" alt="Lyon Coco"><div class="ico-fx k-go" aria-hidden="true"><span class="fiw" style="left:10%;--d:0.0s;--t:8.0s"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="9" width="17" height="11" rx="1.500"/><path d="M3.500 13h17M12 9v11"/><path d="M12 9c-3 0-4.500-3-2.500-4S12 7 12 9Zm0 0c3 0 4.500-3 2.500-4S12 7 12 9Z"/></svg></span><span class="fiw" style="left:30%;--d:1.7s;--t:9.4s"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6.500a3 3 0 0 1 6 0V8"/></svg></span><span class="fiw" style="left:50%;--d:3.4s;--t:10.8s"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="8" width="17" height="12" rx="2"/><path d="M9 8V6.500A1.500 1.500 0 0 1 10.500 5h3A1.500 1.500 0 0 1 15 6.500V8M3.500 13h17"/></svg></span><span class="fiw" style="left:68%;--d:5.1s;--t:8.0s"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8v8M3.500 10v4M18 8v8M20.500 10v4M6 12h12"/></svg></span><span class="fiw" style="left:86%;--d:6.8s;--t:9.4s"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="9" width="17" height="11" rx="1.500"/><path d="M3.500 13h17M12 9v11"/><path d="M12 9c-3 0-4.500-3-2.500-4S12 7 12 9Zm0 0c3 0 4.500-3 2.500-4S12 7 12 9Z"/></svg></span></div></div><div class="cp"><div><b>Beyond</b><small>Carry it with you. Gifts, the office, the<br>gym bag, a signature wherever you go.</small></div><span class="up">↗</span></div></div>
+      <div class="t t3 reveal"><div class="lab"><span>For your Home</span><span>↗</span></div><div class="im"><img loading="lazy" decoding="async" class="real" src="assets/iconic.jpg" alt="Iconic"><div class="ico-fx k-room" aria-hidden="true"><span class="fiw" style="left:10%;--d:0.0s;--t:8.0s"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 12a2 2 0 0 1 4 0v3h10v-3a2 2 0 0 1 4 0v6H3v-6Z"/><path d="M6 18v2M18 18v2"/></svg></span><span class="fiw" style="left:30%;--d:1.7s;--t:9.4s"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8l3 8H5l3-8Z"/><path d="M12 12v7M8.500 20h7"/></svg></span><span class="fiw" style="left:50%;--d:3.4s;--t:10.8s"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="fiw" style="left:68%;--d:5.1s;--t:8.0s"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-7"/><path d="M12 13c-4 0-6-3-6-6 4 0 6 2 6 6Zm0 0c4 0 6-3 6-6-4 0-6 2-6 6Z"/><path d="M8 20h8l-1-3H9l-1 3Z"/></svg></span><span class="fiw" style="left:86%;--d:6.8s;--t:9.4s"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8l3 8H5l3-8Z"/><path d="M12 12v7M8.500 20h7"/></svg></span></div></div></div>
     </div>
     <div class="collfoot"><p>Spray the cabin before the drive, the lounge before guests arrive, the wardrobe, the office.</p><div style="display:flex;gap:10px"><button class="circ o">←</button><button class="circ">→</button></div></div>
   </div>
@@ -725,7 +750,7 @@ document.querySelectorAll('#mnav a').forEach(a => a.addEventListener('click', ()
 addEventListener('resize', () => { if (innerWidth > 860) document.body.classList.remove('menu'); });
 {
   const watch = (sel, cls) => { const el = $(sel); if (!el) return; new IntersectionObserver(([e]) => document.body.classList.toggle(cls, !e.isIntersecting), { rootMargin: '120px' }).observe(el); };
-  watch('.hero', 'hero-off'); watch('.mq', 'mq-off');
+  watch('.hero', 'hero-off'); watch('.mq', 'mq-off'); watch('.coll', 'coll-off');
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 onScroll();

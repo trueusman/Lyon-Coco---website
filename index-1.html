@@ -858,6 +858,10 @@ document.addEventListener('click', e => {
   closeMenu();
 });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+// scrolling the page (either direction) while the menu is open closes it
+let menuY = 0;
+new MutationObserver(() => { if (document.body.classList.contains('menu')) menuY = scrollY; }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+addEventListener('scroll', () => { if (document.body.classList.contains('menu') && Math.abs(scrollY - menuY) > 12) closeMenu(); }, { passive: true });
 document.querySelectorAll('#mnav a').forEach(a => a.addEventListener('click', () => { document.body.classList.remove('menu'); bg.setAttribute('aria-expanded', false); }));
 addEventListener('resize', () => { if (innerWidth > 860) document.body.classList.remove('menu'); });
 {

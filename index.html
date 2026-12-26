@@ -508,11 +508,115 @@ body.coll-off .ico-fx *,body.coll-off .ico-fx{animation-play-state:paused!import
 .k-go .fiw{width:40px;height:40px;padding:8px;border-radius:50%;background:rgba(255,255,255,.82);box-shadow:0 6px 18px rgba(58,36,24,.18)}
 .k-go .fi{stroke:#5a3a22;stroke-width:1.7}
 @media(max-width:860px){.k-go .fiw{width:36px;height:36px;padding:7px}}
+
+/* header: frosted glass behind the buttons */
+.pill{background:rgba(255,255,255,.55)!important;-webkit-backdrop-filter:blur(14px) saturate(1.4)!important;backdrop-filter:blur(14px) saturate(1.4)!important;box-shadow:0 4px 22px rgba(0,0,0,.06),inset 0 0 0 1px rgba(255,255,255,.6)}
+.navr .cart{background-color:rgba(255,255,255,.35)!important;-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4)}
+.navr .cart:hover,.navr .cart:focus-visible{background-color:#2e9d57!important}
+.navr .cart:active{background-color:#25803f!important}
+.burger{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);background:rgba(255,255,255,.35)!important;border-radius:14px!important}
+
+/* header bar itself: frosted glass instead of solid white */
+nav.stuck{background:rgba(255,255,255,.5)!important;-webkit-backdrop-filter:blur(18px) saturate(1.5)!important;backdrop-filter:blur(18px) saturate(1.5)!important}
+
+/* ---- phone menu polish ---- */
+.mscrim{display:none}
+@media(max-width:860px){
+  .mscrim{display:block;position:fixed;inset:0;z-index:20;background:rgba(30,19,12,.32);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+  body.menu .mscrim{opacity:1;visibility:visible}
+  .mnav{border-radius:24px!important;padding:10px!important;box-shadow:0 24px 60px rgba(40,24,10,.28),0 0 0 1px rgba(122,69,36,.08)!important;transform-origin:90% 0}
+  .mnav{transform:translateY(-8px) scale(.97)}
+  body.menu .mnav{transform:none}
+  .mnav a:not(.mo){position:relative;border-radius:14px;padding:15px 16px;border-bottom:0}
+  .mnav a:not(.mo)::before{content:"";position:absolute;left:52px;right:14px;bottom:0;height:1px;background:rgba(122,69,36,.1)}
+  .mnav a:not(.mo):last-of-type::before{display:none}
+  .mnav a:not(.mo)::after{content:"";margin-left:auto;width:7px;height:7px;border-right:1.6px solid rgba(122,69,36,.45);border-top:1.6px solid rgba(122,69,36,.45);transform:rotate(45deg);transition:transform .3s,border-color .3s}
+  .mnav a:not(.mo):active::after,.mnav a.on::after{border-color:var(--brown);transform:translateX(3px) rotate(45deg)}
+  .mnav a.on{background:linear-gradient(90deg,rgba(122,69,36,.1),rgba(122,69,36,.03))!important;color:var(--brown)!important}
+  .mnav a.mo{margin-top:8px;padding:16px;border-radius:16px;box-shadow:0 10px 24px rgba(122,69,36,.28)}
+  /* items glide in one after another */
+  .mnav>a{opacity:0;transform:translateY(-8px);transition:opacity .4s,transform .45s cubic-bezier(.2,.8,.2,1),background .25s}
+  body.menu .mnav>a{opacity:1;transform:none}
+  body.menu .mnav>a:nth-child(1){transition-delay:.06s}body.menu .mnav>a:nth-child(2){transition-delay:.1s}
+  body.menu .mnav>a:nth-child(3){transition-delay:.14s}body.menu .mnav>a:nth-child(4){transition-delay:.18s}
+  body.menu .mnav>a:nth-child(5){transition-delay:.22s}body.menu .mnav>a:nth-child(6){transition-delay:.26s}
+  body.menu .mnav>a:nth-child(7){transition-delay:.32s}
+}
+
+/* menu backdrop: light blur only while the menu is open (no cost when closed) */
+@media(max-width:860px){
+  body.menu .mscrim{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+}
+@media(max-width:860px) and (prefers-reduced-motion:reduce){body.menu .mscrim{-webkit-backdrop-filter:none;backdrop-filter:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.mscrim{background:rgba(30,19,12,.45)}}
+
+/* phone menu: lighter, less crowded */
+@media(max-width:860px){
+  .mnav a:not(.mo)::after,.mnav a:not(.mo)::before{display:none!important}
+  .mnav{padding:8px!important;border-radius:22px!important;box-shadow:0 18px 44px rgba(40,24,10,.2)!important}
+  .mnav a:not(.mo){padding:12px 14px;font-size:19px;gap:12px;border-radius:12px}
+  .mnav a:not(.mo) .ni{width:15px;height:15px;opacity:.6}
+  .mnav a.on{background:rgba(122,69,36,.08)!important}
+  .mnav a.mo{margin-top:6px;padding:13px;font-size:15px;box-shadow:none}
+}
+
+/* phone menu: smooth one-by-one in, and one-by-one back up on close */
+@media(max-width:860px){
+  .mnav{transform:translateY(-16px) scale(.96);opacity:0;visibility:hidden;
+    transition:opacity .35s ease .2s,transform .5s cubic-bezier(.22,1,.36,1) .12s,visibility 0s linear .55s!important}
+  body.menu .mnav{transform:none;opacity:1;visibility:visible;
+    transition:opacity .35s ease,transform .55s cubic-bezier(.22,1,.36,1),visibility 0s!important}
+  .mnav>a{opacity:0;transform:translateY(-14px);
+    transition:opacity .28s ease,transform .32s cubic-bezier(.4,0,.8,.4),background .25s!important}
+  body.menu .mnav>a{opacity:1;transform:none;
+    transition:opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,1),background .25s!important}
+.mnav>a:nth-child(1){transition-delay:0.210s!important}body.menu .mnav>a:nth-child(1){transition-delay:0.140s!important}
+.mnav>a:nth-child(2){transition-delay:0.175s!important}body.menu .mnav>a:nth-child(2){transition-delay:0.210s!important}
+.mnav>a:nth-child(3){transition-delay:0.140s!important}body.menu .mnav>a:nth-child(3){transition-delay:0.280s!important}
+.mnav>a:nth-child(4){transition-delay:0.105s!important}body.menu .mnav>a:nth-child(4){transition-delay:0.350s!important}
+.mnav>a:nth-child(5){transition-delay:0.070s!important}body.menu .mnav>a:nth-child(5){transition-delay:0.420s!important}
+.mnav>a:nth-child(6){transition-delay:0.035s!important}body.menu .mnav>a:nth-child(6){transition-delay:0.490s!important}
+.mnav>a:nth-child(7){transition-delay:0.000s!important}body.menu .mnav>a:nth-child(7){transition-delay:0.560s!important}
+}
+@media(prefers-reduced-motion:reduce){.mnav,.mnav>a{transition-duration:.01s!important;transition-delay:0s!important}}
+
+/* phone menu panel: light frosted glass */
+@media(max-width:860px){
+  .mnav{background:rgba(255,255,255,.74)!important;-webkit-backdrop-filter:blur(14px) saturate(1.4)!important;backdrop-filter:blur(14px) saturate(1.4)!important;box-shadow:0 18px 44px rgba(40,24,10,.2),inset 0 0 0 1px rgba(255,255,255,.6)!important}
+}
+
+/* phone menu: bolder link text */
+@media(max-width:860px){.mnav a:not(.mo){font-weight:600!important;color:#2a1a10}.mnav a.on{color:var(--brown)!important}.mnav a:not(.mo) .ni{opacity:.8}}
+
+/* menu open: header takes the same dimmed/blurred colour as the page below (no white strip) */
+@media(max-width:860px){
+  body.menu nav,body.menu nav.stuck{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border-color:transparent!important}
+  nav,nav.stuck{transition:transform .5s cubic-bezier(.2,.7,.2,1),background .45s ease,box-shadow .45s ease!important}
+}
+
+/* menu backdrop: light cream-white instead of dark, so header and page match and look cleaner */
+@media(max-width:860px){.mscrim{background:rgba(255,251,244,.62)!important}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.mscrim{background:rgba(255,251,244,.88)!important}}
+
+/* menu open: header strip above the menu is white */
+@media(max-width:860px){
+  body.menu nav,body.menu nav.stuck{background:#fff!important;box-shadow:0 1px 0 rgba(122,69,36,.06)!important}
+  .mscrim{top:0}
+}
+
+/* burger: no background chip, just the lines */
+.burger,.burger:hover,.burger:active,body.menu .burger{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important}
+
+/* header order button: same glass background as the nav pill */
+.navr .cart{background-color:rgba(255,255,255,.55)!important;-webkit-backdrop-filter:blur(14px) saturate(1.4)!important;backdrop-filter:blur(14px) saturate(1.4)!important;box-shadow:0 4px 22px rgba(0,0,0,.06),inset 0 0 0 1px rgba(255,255,255,.6)}
+.navr .cart:hover,.navr .cart:focus-visible{background-color:#2e9d57!important}
+.navr .cart:active{background-color:#25803f!important}
 </style>
 </head>
 <body>
 <div id="pre"><div class="ld"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="t" cx="100" cy="100" r="96"/><circle class="r" cx="100" cy="100" r="96"/></svg><img src="assets/logo.png" alt="Lyon Coco"></div></div>
 <div id="prog"></div>
+<div class="mscrim" id="mscrim" aria-hidden="true"></div>
 
 <header class="hero" id="top">
   <nav><div class="wrap in">
@@ -746,6 +850,14 @@ function onScroll() {
 }
 const bg = document.getElementById('burger');
 bg.addEventListener('click', () => { const o = document.body.classList.toggle('menu'); bg.setAttribute('aria-expanded', o); });
+const closeMenu = () => { document.body.classList.remove('menu'); bg.setAttribute('aria-expanded', false); };
+// tap anywhere outside the open menu (page, dimmed backdrop) closes it; so does Escape
+document.addEventListener('click', e => {
+  if (!document.body.classList.contains('menu')) return;
+  if (e.target.closest('#mnav') || e.target.closest('#burger')) return;
+  closeMenu();
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 document.querySelectorAll('#mnav a').forEach(a => a.addEventListener('click', () => { document.body.classList.remove('menu'); bg.setAttribute('aria-expanded', false); }));
 addEventListener('resize', () => { if (innerWidth > 860) document.body.classList.remove('menu'); });
 {

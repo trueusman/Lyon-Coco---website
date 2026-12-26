@@ -634,9 +634,104 @@ nav.stuck{background:rgba(255,255,255,.5)!important;-webkit-backdrop-filter:blur
 /* accessibility: footer big word contrast (3.4:1+ on black), footer logo keeps its shape */
 .dark .mega{color:#9a5c30}
 footer .cols .lg{filter:invert(1) brightness(1.1);width:auto!important;height:54px!important;border-radius:0!important;mix-blend-mode:normal!important;object-fit:contain}
+
+/* phone: the two captions under the Iconic photo were overlapping; put them at the two ends of the row */
+@media(max-width:700px){.mark .cap{font-size:11px;letter-spacing:.2em;bottom:0}.mark .cap.l{left:6px}.mark .cap.r{right:6px}.mark{padding-bottom:22px}}
+
+/* products: original layout, with icons + soft cream background */
+.pc .card{background:linear-gradient(180deg,#fffefb,#fbf3e3)!important;border:1px solid rgba(122,69,36,.08);box-shadow:0 10px 26px rgba(80,50,20,.05)}
+.pc .ph{position:relative;background:radial-gradient(circle at 50% 55%,#fff 0,#fbf3e1 65%,#f6e9cd 100%)!important}
+.pc .ph::before{content:"";position:absolute;left:50%;top:54%;width:58%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2d2,#e3bd76 70%,#cf9f55);opacity:.32}
+.pc .ph img{position:relative;z-index:1}
+.pc .bar{gap:10px;justify-content:flex-start;background:#fffdf8}
+.pc .bar>div{flex:1;min-width:0}
+.pc .bi{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(122,69,36,.08);color:var(--brown);flex:none}
+.pc .pi{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pc .bag{width:38px!important;height:38px!important;border-radius:50%!important;background:var(--brown)!important;color:#fff;flex:none;transition:background .35s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.pc .bag .ow{width:20px;height:20px;stroke:#fff}
+.pc .bag:hover{background:#2e9d57!important;transform:scale(1.07)}
+.pc .bag:active{background:#25803f!important}
+@media(max-width:900px){.pc{translate:none!important}.stag{gap:28px}.pc .card{max-width:360px;margin-inline:auto}}
+
+/* WhatsApp: proper filled brand glyph everywhere */
+svg.wai{fill:currentColor!important;stroke:none!important}
+svg.wai path{fill:currentColor!important;stroke:none!important}
+.pc .bag .wai{width:21px;height:21px}
+.navr .cart .wai{width:22px;height:22px}
+
+/* header order button: same arrow as the hero Order now button */
+.navr .cart .carr{width:20px;height:20px;fill:currentColor;flex:none;margin-left:2px;transition:transform .5s cubic-bezier(.23,1,.32,1)}
+.navr .cart:hover .carr{transform:translateX(4px)}
+@media(max-width:860px){.navr .cart .carr{display:none}}
+
+
+/* Home / About group: same brown outline as the hero Order now button */
+.pill{box-shadow:0 4px 22px rgba(0,0,0,.06),inset 0 0 0 1px rgba(255,255,255,.6)!important}
+@media(max-width:860px){.pill{box-shadow:none!important}}
+
+/* ratings: gold star icons */
+.stars{display:inline-flex;gap:3px;vertical-align:middle}
+.st{width:18px;height:18px;display:block;filter:drop-shadow(0 1px 1px rgba(201,143,42,.25))}
+.scard .rt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.scard .rt .rl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);width:100%}
+.scard .rt .rn{font-size:13px;font-weight:600;color:var(--brown)}
+.sq .rt .rr{display:inline-flex;align-items:center;gap:8px}
+.sq .rt .rr em{font-style:normal;font-size:13px;font-weight:600;color:var(--brown)}
+.sq .st{width:20px;height:20px}
+
+/* ---- reviews: premium look ---- */
+.sgrid{gap:26px}
+.scard{background:linear-gradient(180deg,#fffefb,#fbf3e3)!important;border:1px solid rgba(122,69,36,.1);border-radius:22px!important;padding:22px!important;box-shadow:0 14px 34px rgba(80,50,20,.07)}
+.scard .u{gap:14px}
+.scard .av{width:46px;height:46px;border-radius:50%!important;background:linear-gradient(145deg,#9a5c30,#6a3a1c)!important;color:#fff;box-shadow:0 6px 14px rgba(122,69,36,.3)}
+.scard .av .ri{width:22px;height:22px;color:#fff}
+.ri{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.scard .un b{display:block;font-weight:600;font-size:15px;color:var(--ink)}
+.scard small{display:flex!important;align-items:center;gap:5px;margin-top:3px;font-size:12.5px;color:var(--muted)}
+.vf{width:15px;height:15px;color:#2e8bd8;stroke:none}
+.scard .rt{margin-top:20px!important;padding-top:18px;border-top:1px solid rgba(122,69,36,.12);display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.scard .rt .rl{width:100%;font-size:11px!important;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#a8683a!important}
+.rscore{display:inline-flex;align-items:baseline;gap:4px;color:var(--ink)}
+.rscore strong{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1}
+.rscore span{font-size:13px;color:var(--muted)}
+.scard .rt .stars{margin-left:auto}
+.sq{position:relative;padding:8px 6px}
+.sq .qm{width:44px;fill:#d9ae5b;opacity:.9;display:block}
+.sq p{font-size:32px!important;line-height:1.18!important;margin:18px 0 26px!important;color:var(--ink)}
+.sqf{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-top:20px;border-top:1px solid rgba(122,69,36,.14)}
+.sqf .who{display:flex;align-items:center;gap:12px}
+.sqf .wi{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(122,69,36,.08);color:var(--brown)}
+.sqf .wi .ri{width:20px;height:20px}
+.sqf .who b{display:block;font-weight:600;font-size:14.5px;color:var(--ink);margin-bottom:4px}
+.sqf .st{width:16px;height:16px}
+.sqf .more{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--brown);border:1px solid rgba(122,69,36,.35);border-radius:30px;padding:9px 16px;transition:background .35s,color .35s,border-color .35s}
+.sqf .more .ri{width:16px;height:16px;transition:transform .35s}
+.sqf .more:hover{background:var(--brown);color:#fff;border-color:var(--brown)}
+.sqf .more:hover .ri{transform:translate(2px,-2px)}
+.svis{border-radius:22px!important}
+@media(max-width:900px){.sq p{font-size:27px!important}.scard .rt .stars{margin-left:0}}
+
+/* Instagram: solid brand glyph in reviews */
+svg.ig{fill:currentColor!important;stroke:none!important}
+.sqf .more{gap:9px}.sqf .more .ig{width:18px;height:18px}
+
+/* Instagram: real colour logo */
+.igi{width:24px;height:24px;display:block;flex:none}
+.scard .av{background:none!important;box-shadow:none!important;width:48px!important;height:48px!important;border-radius:0!important}
+.scard .av .igi{width:46px;height:46px;filter:drop-shadow(0 6px 10px rgba(214,36,159,.25))}
+.sqf .wi{background:none!important;width:auto!important;height:auto!important}
+.sqf .wi .igi{width:40px;height:40px}
+.sqf .more .igi{width:20px;height:20px}
+
+/* reviews: Instagram logo only once (rating card), cleaner right side */
+.sqf .who b{margin-bottom:5px}
+.sqf .more .ri{width:16px;height:16px}
+.sq{min-width:0}.sqf{min-width:0}.sqf .more{white-space:nowrap}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="goldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2cf7a"/><stop offset="1" stop-color="#c98f2a"/></linearGradient><symbol id="star" viewBox="0 0 24 24"><path d="M12 2.800l2.700 5.600 6.100.8-4.500 4.200 1.200 6.100L12 16.600 6.500 19.500l1.200-6.100L3.200 9.200l6.100-.8L12 2.800Z" fill="url(#goldg)" stroke="#c98f2a" stroke-width=".8" stroke-linejoin="round"/></symbol><radialGradient id="igg" cx=".3" cy="1.07" r="1.15"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285aeb"/></radialGradient><symbol id="igicon" viewBox="0 0 24 24"><rect width="24" height="24" rx="6.500" fill="url(#igg)"/><path transform="translate(3.600 3.600) scale(.7)" fill="#fff" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></symbol></defs></svg>
+
 <div id="pre"><div class="ld"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="t" cx="100" cy="100" r="96"/><circle class="r" cx="100" cy="100" r="96"/></svg><img src="assets/logo.png" alt="Lyon Coco"></div></div>
 <div id="prog"></div>
 <div class="mscrim" id="mscrim" aria-hidden="true"></div>
@@ -645,9 +740,9 @@ footer .cols .lg{filter:invert(1) brightness(1.1);width:auto!important;height:54
   <nav><div class="wrap in">
     <a class="brand" href="#top" aria-label="Lyon Coco"><img decoding="async" class="lg" src="assets/logo.png" alt=""><span class="bn">Lyon Coco</span></a>
     <div class="pill"><i class="ind" aria-hidden="true"></i><a class="on" href="#top"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/></svg><span>Home</span></a><a href="#about"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2"/><circle cx="12" cy="7.9" r=".6" fill="currentColor"/></svg><span>About</span></a><a href="#collection"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>Uses</span></a><a href="#product"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Products</span></a><a href="#say"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.8 2.5 5.1 5.6.8-4 4 .9 5.6L12 16.6 7 19.3l.9-5.6-4-4 5.6-.8L12 3.8Z"/></svg><span>Reviews</span></a></div>
-    <div class="navr"><a class="cart wa" href="#"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.8A8 8 0 0 1 8.1 18.7L4 20l1.3-3.9A8 8 0 1 1 20 11.8Z"/><path d="M9.2 8.9c.2 2.6 2.3 4.7 5 5.4l1.1-1.2-1.8-.9-.8.6c-.9-.4-1.600-1.100-2-2l.6-.8-.9-1.800-1.200 .7Z" fill="currentColor" stroke="none"/></svg><span>Order on WhatsApp</span></a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 32 32"><path class="line line-top-bottom" d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"/><path class="line" d="M7 16 27 16"/></svg></button></div>
+    <div class="navr"><a class="cart wa" href="#"><svg class="ni wai" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Order on WhatsApp</span><svg class="carr" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"/></svg></a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 32 32"><path class="line line-top-bottom" d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"/><path class="line" d="M7 16 27 16"/></svg></button></div>
   </div>
-    <div class="mnav" id="mnav"><a href="#top"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/></svg><span>Home</span></a><a href="#about"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2"/><circle cx="12" cy="7.9" r=".6" fill="currentColor"/></svg><span>About</span></a><a href="#collection"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>Uses</span></a><a href="#product"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Products</span></a><a href="#notes"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14Z"/><path d="M5 19 13 11"/></svg><span>Notes</span></a><a href="#say"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.8 2.5 5.1 5.6.8-4 4 .9 5.6L12 16.6 7 19.3l.9-5.6-4-4 5.6-.8L12 3.8Z"/></svg><span>Reviews</span></a><a class="wa mo" href="#"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.8A8 8 0 0 1 8.1 18.7L4 20l1.3-3.9A8 8 0 1 1 20 11.8Z"/><path d="M9.2 8.9c.2 2.6 2.3 4.7 5 5.4l1.1-1.2-1.8-.9-.8.6c-.9-.4-1.600-1.100-2-2l.6-.8-.9-1.800-1.200 .7Z" fill="currentColor" stroke="none"/></svg><span>Order on WhatsApp</span></a></div></nav>
+    <div class="mnav" id="mnav"><a href="#top"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/></svg><span>Home</span></a><a href="#about"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2"/><circle cx="12" cy="7.9" r=".6" fill="currentColor"/></svg><span>About</span></a><a href="#collection"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>Uses</span></a><a href="#product"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Products</span></a><a href="#notes"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14Z"/><path d="M5 19 13 11"/></svg><span>Notes</span></a><a href="#say"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.8 2.5 5.1 5.6.8-4 4 .9 5.6L12 16.6 7 19.3l.9-5.6-4-4 5.6-.8L12 3.8Z"/></svg><span>Reviews</span></a><a class="wa mo" href="#"><svg class="ni wai" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Order on WhatsApp</span></a></div></nav>
   <div class="wrap">
     <div class="txt">
       <h1><span class="ln"><span>Not a <span class="fl">✲</span></span></span><span class="ln"><span>fragrance.</span></span><span class="ln"><span>A statement.</span></span></h1>
@@ -695,9 +790,9 @@ footer .cols .lg{filter:invert(1) brightness(1.1);width:auto!important;height:54
   <div class="wrap">
     <div class="head reveal"><div><div class="tag">Our product</div><h2>Elegant fragrance<br>timeless essence</h2></div><a class="abtn wa" href="#" data-tip="Order now" aria-label="Order now"><svg viewBox="0 0 24 24" class="arr-2" xmlns="http://www.w3.org/2000/svg"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"/></svg><span class="text">Order now</span><span class="circle"></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7V6a6 6 0 0 1 12 0v1h2.2l.8 14H3l.8-14H6Zm2 0h8V6a4 4 0 0 0-8 0v1Zm-2.1 2-.6 10h13.4l-.6-10H6Zm3.1 3v1a3 3 0 0 0 6 0v-1h-2v1a1 1 0 0 1-2 0v-1H9Z"/></svg><svg viewBox="0 0 24 24" class="arr-1" xmlns="http://www.w3.org/2000/svg"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"/></svg></a></div>
     <div class="stag">
-      <div class="pc reveal"><span class="no">01</span><div class="card"><div class="ph"><img loading="lazy" decoding="async" class="cut" src="assets/iconic-cut.webp" alt="Iconic"></div><div class="bar"><div><b>Iconic</b><small>Price on DM / WhatsApp</small></div><a class="bag wa" href="#">✉</a></div></div></div>
-      <div class="pc reveal"><span class="no">02</span><div class="card"><div class="ph"><img loading="lazy" decoding="async" class="cut" src="assets/vento-cut.webp" alt="Vento"></div><div class="bar"><div><b>Vento</b><small>Price on DM / WhatsApp</small></div><a class="bag wa" data-msg="Hi Lyon Coco, I'd like to order Vento." href="#">✉</a></div></div></div>
-      <div class="pc reveal"><span class="no">03</span><div class="card"><div class="ph"><img loading="lazy" decoding="async" class="cut" src="assets/iconic-cut.webp" alt="Iconic"><img loading="lazy" decoding="async" class="cut" src="assets/vento-cut.webp" alt="Vento"></div><div class="bar"><div><b>Duo · Iconic + Vento</b><small>Price on DM / WhatsApp</small></div><a class="bag wa" data-msg="Hi Lyon Coco, I'd like to order Vento." href="#">✉</a></div></div></div>
+      <div class="pc reveal"><span class="no">01</span><div class="card"><div class="ph"><img loading="lazy" decoding="async" class="cut" src="assets/iconic-cut.webp" alt="Iconic"></div><div class="bar"><span class="bi"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c3 4 5.500 6.800 5.500 10a5.500 5.500 0 0 1-11 0c0-3.200 2.500-6 5.500-10Z"/></svg></span><div><b>Iconic</b><small>Price on DM / WhatsApp</small></div><a class="bag wa" href="#"><svg class="pi ow wai" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a></div></div></div>
+      <div class="pc reveal"><span class="no">02</span><div class="card"><div class="ph"><img loading="lazy" decoding="async" class="cut" src="assets/vento-cut.webp" alt="Vento"></div><div class="bar"><span class="bi"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c3 4 5.500 6.800 5.500 10a5.500 5.500 0 0 1-11 0c0-3.200 2.500-6 5.500-10Z"/></svg></span><div><b>Vento</b><small>Price on DM / WhatsApp</small></div><a class="bag wa" data-msg="Hi Lyon Coco, I'd like to order Vento." href="#"><svg class="pi ow wai" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a></div></div></div>
+      <div class="pc reveal"><span class="no">03</span><div class="card"><div class="ph"><img loading="lazy" decoding="async" class="cut" src="assets/iconic-cut.webp" alt="Iconic"><img loading="lazy" decoding="async" class="cut" src="assets/vento-cut.webp" alt="Vento"></div><div class="bar"><span class="bi"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="9" width="17" height="11" rx="1.500"/><path d="M3.500 13h17M12 9v11"/><path d="M12 9c-3 0-4.500-3-2.500-4S12 7 12 9Zm0 0c3 0 4.500-3 2.500-4S12 7 12 9Z"/></svg></span><div><b>Duo · Iconic + Vento</b><small>Price on DM / WhatsApp</small></div><a class="bag wa" data-msg="Hi Lyon Coco, I'd like to order Vento." href="#"><svg class="pi ow wai" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a></div></div></div>
     </div>
   </div>
 </section>
@@ -720,9 +815,19 @@ footer .cols .lg{filter:invert(1) brightness(1.1);width:auto!important;height:54
     <div class="tag" style="justify-content:center">Testimonials</div>
     <h2 class="reveal">Honest words meaningful<br>timeless impressions</h2>
     <div class="sgrid reveal">
-      <div class="scard"><div class="u"><div class="av">IG</div><div>Instagram customer<small>Verified comment</small></div></div><div class="rt">Rating<b>★★★★★</b></div></div>
+      <div class="scard">
+        <div class="u"><div class="av"><svg class="igi" aria-hidden="true"><use href="#igicon"/></svg></div><div class="un"><b>Instagram customer</b><small><svg class="ri vf" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.300 1.700 2.900-.1.900 2.700 2.300 1.700-.9 2.700.9 2.700-2.300 1.700-.9 2.700-2.900-.1L12 21.500l-2.300-1.700-2.900.1-.9-2.700-2.300-1.700.9-2.700-.9-2.700 2.300-1.700.9-2.700 2.900.1L12 2.500Z" fill="currentColor" stroke="none"/><path d="m8.600 12.200 2.400 2.400 4.400-4.700" stroke="#fff" stroke-width="1.800" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Verified comment</small></div></div>
+        <div class="rt"><span class="rl">Rating</span><span class="rscore"><strong>5.0</strong><span>/ 5</span></span><span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="st"><use href="#star"/></svg><svg class="st"><use href="#star"/></svg><svg class="st"><use href="#star"/></svg><svg class="st"><use href="#star"/></svg><svg class="st"><use href="#star"/></svg></span></div>
+      </div>
       <div class="svis"><img loading="lazy" decoding="async" class="cut" src="assets/iconic-cut.webp" alt=""><img loading="lazy" decoding="async" class="cut" src="assets/vento-cut.webp" alt=""></div>
-      <div class="sq"><div class="rt"><span>Instagram customer</span><span>Rating <b>★★★★★</b></span></div><p>Best smell, highly recommended.</p><div class="sarrows"><button class="circ o">←</button><button class="circ">→</button></div></div>
+      <div class="sq">
+        <svg class="qm" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V21.500C0 9.800 6 2.400 17.500 0l1.800 4.700C13.600 6.500 10.800 10 10.400 15H19v21H0Zm27 0V21.500C27 9.800 33 2.400 44.500 0l1.800 4.700C40.600 6.500 37.800 10 37.400 15H46v21H27Z"/></svg>
+        <p>Best smell, highly recommended.</p>
+        <div class="sqf">
+          <div class="who"><span><b>Instagram customer</b><span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="st"><use href="#star"/></svg><svg class="st"><use href="#star"/></svg><svg class="st"><use href="#star"/></svg><svg class="st"><use href="#star"/></svg><svg class="st"><use href="#star"/></svg></span></span></div>
+          <a class="more" href="https://www.instagram.com/lyoncoco.official/" target="_blank" rel="noopener"><span>See more</span><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none"/></svg></a>
+        </div>
+      </div>
     </div>
     <p style="text-align:center;margin-top:26px;font-size:11px;color:var(--muted)">Public Instagram comment. Replace with your own customer reviews.</p>
   </div>

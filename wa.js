@@ -1,6 +1,6 @@
 // WhatsApp ordering (kept tiny on purpose: the main page loads only this file, not the 3D code)
 /* ====== EDIT ME ====== */
-export const WHATSAPP_NUMBER = ''; // e.g. '923001234567' (country code, no + or spaces)
+export const WHATSAPP_NUMBER = '923145907015'; // e.g. '923001234567' (country code, no + or spaces)
 export const PRODUCTS = { iconic: { short: 'Iconic' }, vento: { short: 'Vento' } };
 export const PRODUCT = PRODUCTS.iconic;
 /* ===================== */

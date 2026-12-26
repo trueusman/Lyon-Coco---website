@@ -3,16 +3,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
-/* ====== EDIT ME ====== */
-export const WHATSAPP_NUMBER = ''; // e.g. '923001234567' (country code, no + or spaces)
-export const PRODUCTS = { iconic: { short: 'Iconic' }, vento: { short: 'Vento' } };
-export const PRODUCT = PRODUCTS.iconic;
-/* ===================== */
-
-export function waLinks(msg = "Hi Lyon Coco, I'd like to order Iconic.") {
-  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-  document.querySelectorAll('.wa').forEach(a => { a.href = a.dataset.msg ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(a.dataset.msg)}` : url; a.target = '_blank'; a.rel = 'noopener'; });
-}
+export { WHATSAPP_NUMBER, PRODUCTS, PRODUCT, waLinks } from './wa.js';
 
 function drawIconicLabel(canvas, name) {
   const LW = canvas.width, x = canvas.getContext('2d'), cx = LW / 2, gold = '#cfa650';
